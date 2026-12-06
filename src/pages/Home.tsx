@@ -20,13 +20,13 @@ export default function Home() {
       <Hero />
 
       {/* 2. Trust Indicators (Quality assurance, secure payments, easy returns) */}
-      <TrustIndicators />
+      {/* <TrustIndicators /> */}
 
       {/* 3. Category Cards with Traditional Indian Jewellery Photography */}
       <CategoriesSection />
 
       {/* 4. Curated Collections: Bridal Collections, Festival Collections, Best Sellers with Direct Reservation & Virtual Try-On */}
-      <CuratedCollectionsSection />
+      {/* <CuratedCollectionsSection /> */}
 
       {/* 5. Heritage and Craftsmanship Story Section */}
       <BrandSection />
