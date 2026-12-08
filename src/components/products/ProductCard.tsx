@@ -14,7 +14,8 @@ interface ProductCardProps {
 export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) {
   const { addToCart, setQuickViewProduct, setTryOnProduct } = useCart();
   const dispatch = useAppDispatchHook();
-
+ 
+  
   const wishlistItems = useAppSelectorHook((state) => state.wishlist.items);
   const isWishlisted = wishlistItems.some((item) => item.id === product.id);
 
