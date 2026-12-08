@@ -1,10 +1,11 @@
 import React from "react";
 import { Product } from "../../data/products";
 import { useCart } from "../../context/CartContext";
-import { Eye, ShoppingBag, Sparkles, Heart, Camera } from "lucide-react";
+import { Eye, Sparkles, Heart, Camera } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
-import { toggleWishlist } from "../../redux/slices/wishlistSlice";
+import { addToWishlist, setWishlistOpen, toggleWishlist } from "../../redux/slices/wishlistSlice";
+import { getThumbUrl } from "../../utils/imageUrl";
 
 interface ProductCardProps {
   product: Product;
@@ -12,7 +13,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) {
-  const { addToCart, setQuickViewProduct, setTryOnProduct } = useCart();
+  const { setQuickViewProduct, setTryOnProduct, showToast } = useCart();
   const dispatch = useAppDispatchHook();
  
   
@@ -39,42 +40,35 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
   };
 
   return (
-    <div className="group relative bg-[#FFFDF9] rounded-sm border border-[#E8DCC8] hover:border-[#C5A059] shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col overflow-hidden">
+    <div className="group relative bg-[#FFFDF9] rounded-sm border border-[#E8DCC8] hover:border-[#C5A059] shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col overflow-hidden">
       {/* Corner Filigree Accents on hover */}
-      <span className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-all duration-300 z-10" />
-      <span className="pointer-events-none absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-all duration-300 z-10" />
-      <span className="pointer-events-none absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-all duration-300 z-10" />
-      <span className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-all duration-300 z-10" />
+      <span className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-colors duration-150 z-10" />
+      <span className="pointer-events-none absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-colors duration-150 z-10" />
+      <span className="pointer-events-none absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-colors duration-150 z-10" />
+      <span className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-[#C5A059]/0 group-hover:border-[#C5A059] transition-colors duration-150 z-10" />
 
       {/* Image Container */}
       <div
-        className="relative aspect-square w-full overflow-hidden bg-[#FAF7F2] cursor-pointer"
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF7F2] p-2 flex items-center justify-center cursor-pointer"
         onClick={() => setQuickViewProduct(product)}
       >
         <img
-          src={product.image}
+          src={getThumbUrl(product.image)}
           alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+          loading="eager"
+          decoding="async"
+          className="max-w-full max-h-full w-auto h-auto object-contain will-change-transform transition-transform duration-200 ease-out group-hover:scale-105"
         />
 
         {/* Subtle royal overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#250308]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-        {/* Hallmark Badge Left */}
-        <div className="absolute top-2.5 left-2.5 z-10">
-          <span className="inline-flex items-center gap-1 bg-[#35040D]/90 text-[#DFB76C] text-[10px] font-sans font-medium px-2 py-0.5 rounded-sm border border-[#C5A059]/40 tracking-wider">
-            <Sparkles className="w-2.5 h-2.5 text-[#DFB76C]" />
-            {product.hallmark}
-          </span>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#250308]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-100 ease-out" />
 
         {/* WISHLIST HEART BUTTON RIGHT */}
         <button
           type="button"
           onClick={handleToggleWishlist}
           aria-label={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
-          className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer shadow-md ${
+          className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer shadow-md ${
             isWishlisted
               ? "bg-[#580D1A] text-[#DFB76C] border-[#DFB76C] scale-105"
               : "bg-[#FFFDF9]/90 text-[#6B5E5B] border-[#E8DCC8] hover:text-[#580D1A] hover:bg-white hover:scale-105"
@@ -85,7 +79,7 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
         </button>
 
         {/* Hover Quick Action Buttons */}
-        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center gap-1.5 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center gap-1.5 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-100 ease-out">
           {/* Virtual Try-On Button */}
           <button
             type="button"
@@ -157,11 +151,21 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => addToCart(product)}
-              className="px-3 py-1.5 bg-[#35040D] hover:bg-[#580D1A] text-[#DFB76C] font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm border border-[#C5A059] transition flex items-center gap-1 shadow-sm cursor-pointer"
+              onClick={() => {
+                if (!isWishlisted) {
+                  dispatch(addToWishlist(product));
+                  showToast(`Added "${product.name}" to your Wishlist`);
+                }
+                dispatch(setWishlistOpen(true));
+              }}
+              className={`px-3 py-1.5 font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm border transition flex items-center gap-1 shadow-sm cursor-pointer ${
+                isWishlisted
+                  ? "bg-[#580D1A] text-[#DFB76C] border-[#DFB76C]"
+                  : "bg-[#35040D] hover:bg-[#580D1A] text-[#DFB76C] border-[#C5A059]"
+              }`}
             >
-              <ShoppingBag className="w-3 h-3 text-[#DFB76C]" />
-              Add to Bag
+              <Heart className={`w-3 h-3 text-[#DFB76C] ${isWishlisted ? "fill-current" : ""}`} />
+              {isWishlisted ? "In Wishlist" : "Add to Wishlist"}
             </button>
           </div>
         </div>

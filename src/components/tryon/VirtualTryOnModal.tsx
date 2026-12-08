@@ -4,6 +4,7 @@ import { X, Camera, RefreshCw, Sparkles, Download, Check, Sliders, Maximize2, Al
 import { FaWhatsapp } from "react-icons/fa";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
 import { toggleWishlist } from "../../redux/slices/wishlistSlice";
+import { getThumbUrl } from "../../utils/imageUrl";
 
 interface VirtualTryOnModalProps {
   product: Product | null;
@@ -125,7 +126,7 @@ export default function VirtualTryOnModal({ product, onClose }: VirtualTryOnModa
     if (selectedProduct) {
       const img = new Image();
       img.crossOrigin = "anonymous";
-      img.src = selectedProduct.image;
+      img.src = getThumbUrl(selectedProduct.image);
       img.onload = () => {
         const pieceWidth = 320 * scale;
         const pieceHeight = 320 * scale;
@@ -156,7 +157,7 @@ export default function VirtualTryOnModal({ product, onClose }: VirtualTryOnModa
   if (!selectedProduct) return null;
 
   return (
-    <div className="fixed inset-0 z-[140] flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-[140] flex items-center justify-center p-2 sm:p-4 bg-black/80">
       <div className="relative w-full max-w-4xl bg-[#1F0206] border-2 border-[#C5A059] rounded-sm shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
         {/* Header Bar */}
         <div className="px-6 py-4 bg-[#35040D] border-b border-[#C5A059]/40 flex items-center justify-between text-[#FAF7F2] z-20">
@@ -272,18 +273,20 @@ export default function VirtualTryOnModal({ product, onClose }: VirtualTryOnModa
               transform: `translate(-50%, -50%) scale(${scale})`,
               transition: "transform 0.05s ease-out",
             }}
-            className="cursor-move select-none pointer-events-none filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.7)]"
+            className="cursor-move select-none pointer-events-none will-change-transform filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.7)]"
           >
             <img
-              src={selectedProduct.image}
+              src={getThumbUrl(selectedProduct.image)}
               alt={selectedProduct.name}
+              loading="eager"
+              decoding="async"
               className="max-w-[280px] sm:max-w-[340px] max-h-[280px] sm:max-h-[340px] object-contain"
               draggable={false}
             />
           </div>
 
           {/* Live Top Floating Tag */}
-          <div className="absolute top-4 left-4 z-20 bg-[#240308]/85 border border-[#C5A059]/50 rounded-sm px-3 py-1.5 backdrop-blur-md">
+          <div className="absolute top-4 left-4 z-20 bg-[#240308]/90 border border-[#C5A059]/50 rounded-sm px-3 py-1.5">
             <span className="text-[10px] text-[#DFB76C] font-cinzel uppercase tracking-wider block font-semibold">
               Trying on: {selectedProduct.name}
             </span>
@@ -313,7 +316,7 @@ export default function VirtualTryOnModal({ product, onClose }: VirtualTryOnModa
 
           {/* AR Floating Adjustment Sliders */}
           {showControls && (
-            <div className="absolute bottom-4 left-4 right-4 z-20 bg-[#240308]/90 border border-[#C5A059]/40 p-3 rounded-sm backdrop-blur-md flex flex-wrap items-center justify-between gap-4 text-xs font-sans text-white">
+            <div className="absolute bottom-4 left-4 right-4 z-20 bg-[#240308]/95 border border-[#C5A059]/40 p-3 rounded-sm flex flex-wrap items-center justify-between gap-4 text-xs font-sans text-white">
               {/* Scale Slider */}
               <div className="flex items-center gap-2 min-w-[140px] flex-1">
                 <span className="text-[#DFB76C] font-cinzel text-[10px] uppercase tracking-wider shrink-0">
@@ -380,14 +383,22 @@ export default function VirtualTryOnModal({ product, onClose }: VirtualTryOnModa
                   onClick={() => {
                     setSelectedProduct(item);
                   }}
-                  className={`w-14 h-14 shrink-0 rounded overflow-hidden border-2 transition-all cursor-pointer relative ${
+                  className={`w-14 h-14 shrink-0 rounded overflow-hidden border-2 transition-transform duration-100 cursor-pointer relative bg-[#180205] ${
                     isSelected
                       ? "border-[#DFB76C] scale-105 shadow-md shadow-[#DFB76C]/30"
-                      : "border-white/20 hover:border-[#DFB76C]/60 opacity-75 hover:opacity-100"
+                      : "border-white/20 hover:border-[#DFB76C]/60 opacity-80 hover:opacity-100"
                   }`}
                   title={item.name}
                 >
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                  <img
+                    src={getThumbUrl(item.image)}
+                    alt={item.name}
+                    width={56}
+                    height={56}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                   {isSelected && (
                     <div className="absolute inset-0 bg-[#DFB76C]/20 border border-[#DFB76C]" />
                   )}

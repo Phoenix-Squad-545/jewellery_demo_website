@@ -1,16 +1,16 @@
 import React from "react";
 import { useCart } from "../../context/CartContext";
-import { X, Sparkles, Check, ShoppingBag, Heart, Camera } from "lucide-react";
+import { X, Sparkles, Check, Heart, Camera } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
-import { toggleWishlist } from "../../redux/slices/wishlistSlice";
+import { addToWishlist, setWishlistOpen, toggleWishlist } from "../../redux/slices/wishlistSlice";
 
 interface QuickViewModalProps {
   onOpenTryOn?: (product: any) => void;
 }
 
 export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
-  const { quickViewProduct, setQuickViewProduct, addToCart } = useCart();
+  const { quickViewProduct, setQuickViewProduct, showToast } = useCart();
   const dispatch = useAppDispatchHook();
 
   const wishlistItems = useAppSelectorHook((state) => state.wishlist.items);
@@ -23,7 +23,7 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
   const product = quickViewProduct;
 
   const handleWhatsAppInquiry = () => {
-    const text = `Namaste Radha Gold Jewellers!%0A%0AI am inquiring about the *${product.name}* (${product.category} · ${product.purity}) listed on your website.%0A%0APlease share more high-res angles, exact gold weight details, and showroom viewing appointment.`;
+    const text = `Namaste Radha Gold Jewellers!%0A%0AI am inquiring about the *${product.name}* (${product.category} · ${product.purity}) listed on your website.%0A%0APlease share more photos, availability, and Mylapore showroom viewing appointment details.`;
     window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
   };
 
@@ -39,28 +39,28 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/30 backdrop-blur-xs transition-opacity"
         onClick={() => setQuickViewProduct(null)}
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 w-full max-w-3xl bg-[#FFFDF9] rounded-lg shadow-2xl border border-[#C5A059]/50 overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
+      <div className="relative z-10 w-full max-w-3xl bg-white rounded-lg shadow-2xl border border-[#C5A059]/50 overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
         {/* Close Button */}
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-[#35040D]/80 text-[#DFB76C] hover:bg-[#35040D] flex items-center justify-center border border-[#C5A059]/40 transition cursor-pointer"
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white text-[#35040D] hover:bg-[#FAF7F2] flex items-center justify-center border border-[#C5A059]/60 shadow-sm transition cursor-pointer"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Left: Product Image */}
-        <div className="md:w-1/2 bg-[#FAF7F2] p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#C5A059]/25 relative">
-          <div className="relative aspect-square w-full max-w-[340px] overflow-hidden rounded shadow-lg border border-[#C5A059]/30">
+        <div className="md:w-1/2 bg-white p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#C5A059]/25 relative">
+          <div className="relative aspect-square w-full max-w-[340px] overflow-hidden rounded shadow-sm border border-[#C5A059]/30 bg-white">
             <img
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
             />
           </div>
 
@@ -111,23 +111,23 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
             {/* Product Specifications Table */}
             <div className="bg-[#FAF7F2] p-3.5 rounded border border-[#DFD2BC] text-xs space-y-2 mb-6">
               <div className="flex justify-between py-1 border-b border-[#DFD2BC]/60">
-                <span className="text-[#6B5E5B]">Gold Purity</span>
+                <span className="text-[#6B5E5B]">Temple Craft</span>
                 <span className="font-medium text-[#251D1B]">{product.purity}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-[#DFD2BC]/60">
-                <span className="text-[#6B5E5B]">Gross Weight</span>
-                <span className="font-medium text-[#251D1B] font-mono">{product.weight}</span>
+                <span className="text-[#6B5E5B]">Finish & Styling</span>
+                <span className="font-medium text-[#251D1B]">{product.weight}</span>
               </div>
               {product.stones && (
                 <div className="flex justify-between py-1 border-b border-[#DFD2BC]/60">
-                  <span className="text-[#6B5E5B]">Precious Inlay</span>
+                  <span className="text-[#6B5E5B]">Stone & Pearl Inlay</span>
                   <span className="font-medium text-[#251D1B] text-right max-w-[60%]">
                     {product.stones}
                   </span>
                 </div>
               )}
               <div className="flex justify-between py-1">
-                <span className="text-[#6B5E5B]">Certification</span>
+                <span className="text-[#6B5E5B]">Heritage</span>
                 <span className="font-medium text-[#35040D] flex items-center gap-1">
                   <Check className="w-3.5 h-3.5 text-emerald-600" />
                   {product.hallmark}
@@ -151,13 +151,17 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
               <button
                 type="button"
                 onClick={() => {
-                  addToCart(product);
+                  if (!isWishlisted) {
+                    dispatch(addToWishlist(product));
+                    showToast(`Added "${product.name}" to your Wishlist`);
+                  }
                   setQuickViewProduct(null);
+                  dispatch(setWishlistOpen(true));
                 }}
                 className="w-full py-2.5 bg-[#35040D] text-[#DFB76C] font-cinzel text-xs tracking-wider uppercase border border-[#C5A059] hover:bg-[#4A0E17] transition shadow-md cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <ShoppingBag className="w-4 h-4" />
-                Add to Bag
+                <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+                {isWishlisted ? "View Wishlist" : "Add to Wishlist"}
               </button>
             </div>
 

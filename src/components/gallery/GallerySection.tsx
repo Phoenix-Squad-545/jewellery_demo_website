@@ -25,7 +25,7 @@ export default function GallerySection() {
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#C5A059]" />
           </div>
           <p className="text-sm text-[#5D5350] font-sans">
-            Capturing the brilliance of hand-beaten gold, unheated kemp, syndicate polki, and divine temple motifs.
+            Capturing the brilliance of traditional Nakashi embossing, unheated Kemp stones, seed pearls, and divine temple motifs.
           </p>
         </div>
 

@@ -1,15 +1,15 @@
-// Curated gallery showcases strictly from public/images/Latest_Temple, set 1, set 2, and set 3
+// Curated gallery showcases strictly from existing public/images category folders
 export const galleryImages = [
-  "/images/Latest_Temple/temple-jewellery-1.jpg",
-  "/images/set 2/RJ_001.jpg",
-  "/images/set 1/RJ_15.png",
-  "/images/set 3/001.jpg",
-  "/images/Latest_Temple/temple-jewellery-2.jpg",
-  "/images/set 2/RJ_003.jpg",
-  "/images/set 1/RJ_1.jpeg",
-  "/images/set 3/003.jpg",
-  "/images/Latest_Temple/temple-jewellery-4.jpg",
-  "/images/set 2/RJ_006.jpg",
-  "/images/set 1/RJ_7.png",
-  "/images/set 3/006.jpg",
+  "/images/necklace/GKV03701.webp",
+  "/images/chutti/temple-jewellery-4.webp",
+  "/images/headset/001.webp",
+  "/images/longharam/RJ_001.webp",
+  "/images/bangals/GKV03675.webp",
+  "/images/jimmiki/GKV03731.webp",
+  "/images/mattal/GKV03698.webp",
+  "/images/rakodi/temple-jewellery-1.webp",
+  "/images/earrings/GKV03693.webp",
+  "/images/longharam/RJ_003.webp",
+  "/images/necklace/RJ_15.webp",
+  "/images/bangals/GKV03678.webp",
 ];

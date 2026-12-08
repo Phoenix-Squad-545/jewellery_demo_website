@@ -47,7 +47,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs text-[#FAF7F2]/75 leading-relaxed font-sans max-w-sm">
-              Founded in 1967 in <strong>Mylapore, Chennai</strong> by <strong>Mr. B. S. Balavenkataraman</strong>, pioneer of Original Temple Jewellery. For over 58 years, we have preserved sacred Chola Nakashi goldsmithing, royal bridal suites, and pure 22K hallmarked heirlooms.
+              Founded in 1967 in <strong>Mylapore, Chennai</strong> by <strong>Mr. B. S. Balavenkataraman</strong>, pioneer of Original Temple Jewellery. For over 58 years, we have preserved sacred Chola Nakashi artistry, classical Bharatanatyam dance ornaments, and authentic South Indian temple jewellery heirlooms.
             </p>
 
             {/* Newsletter for Royal Previews */}
@@ -92,7 +92,7 @@ export default function Footer() {
               {royalCategoriesNav.map((cat) => (
                 <li key={cat.slug}>
                   <Link
-                    to={`/gallery/${cat.slug}/${cat.product}`}
+                    to={`/gallery/${cat.slug}`}
                     className="hover:text-[#DFB76C] transition-colors flex items-center gap-1.5"
                   >
                     <span className="text-[#A98239]">✦</span>
@@ -145,7 +145,7 @@ export default function Footer() {
                 <span className="text-white/50">Custom Nakashi Orders</span>
               </li>
               <li>
-                <span className="text-white/50">Gold Melt & Exchange Policy</span>
+                <span className="text-white/50">Bharatanatyam Dance Sets</span>
               </li>
             </ul>
           </div>
@@ -197,13 +197,13 @@ export default function Footer() {
         <div className="py-8 border-b border-[#C5A059]/15 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-6 text-xs text-[#DFB76C] font-cinzel tracking-wider uppercase">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> 100% BIS 916 Hallmarked
+              <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Original Temple Craftsmanship
             </span>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Original Temple Heritage
+              <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Handcrafted Kemp & Pearls
             </span>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Certified Gems & Polki
+              <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Classical Dance & Bridal Sets
             </span>
           </div>
 
@@ -247,7 +247,7 @@ export default function Footer() {
           <p className="flex items-center gap-3 text-[11px]">
             <span>Mylapore, Chennai</span>
             <span>·</span>
-            <span>BIS Certificate Regd.</span>
+            <span>Original Temple Heritage</span>
             <span>·</span>
             <span>Handcrafted in India</span>
           </p>

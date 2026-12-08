@@ -99,7 +99,7 @@ export default function Drawer({ open, setOpen }: DrawerProps) {
               {royalCategoriesNav.map((cat) => (
                 <Link
                   key={cat.slug}
-                  to={`/gallery/${cat.slug}/${cat.product}`}
+                  to={`/gallery/${cat.slug}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between p-2 rounded-sm bg-[#35040D]/70 hover:bg-[#35040D] border border-[#C5A059]/20 hover:border-[#DFB76C] transition text-xs font-cinzel text-white"
                 >
@@ -138,7 +138,7 @@ export default function Drawer({ open, setOpen }: DrawerProps) {
             className="w-full py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans text-xs font-semibold rounded-sm transition flex items-center justify-center gap-2"
           >
             <FaWhatsapp className="w-4 h-4" />
-            <span>Chat with Master Goldsmith</span>
+            <span>Chat with Temple Art Consultant</span>
           </a>
         </div>
       </div>

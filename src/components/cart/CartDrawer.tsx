@@ -36,7 +36,7 @@ export default function CartDrawer() {
       )
       .join("%0A");
 
-    const message = `Namaste Radha Gold Jewellers!%0A%0AI would like to order/inquire about the following collection pieces from your website:%0A${itemsList}%0A%0APlease assist me with certified BIS hallmarking details, custom sizing, and showroom viewing/insured delivery appointment.`;
+    const message = `Namaste Radha Gold Jewellers!%0A%0AI would like to order/inquire about the following temple jewellery pieces from your website:%0A${itemsList}%0A%0APlease assist me with craftsmanship details, custom sizing, and showroom viewing/insured delivery appointment.`;
 
     window.open(`https://wa.me/919444475473?text=${message}`, "_blank");
   };
@@ -97,7 +97,7 @@ export default function CartDrawer() {
             <p className="text-sm text-[#3D3330] leading-relaxed mb-6 font-sans">
               Thank you, <strong>{formData.name || "Valued Patron"}</strong>. Order Reference{" "}
               <span className="font-mono text-[#580D1A] font-bold">#RGJ-{Math.floor(1000 + Math.random() * 9000)}</span> has been reserved. Our senior master jewellery consultant will contact you at{" "}
-              <strong>{formData.phone || "+91 Contact"}</strong> for personalized sizing, BIS hallmark verification, and delivery/showroom viewing scheduling.
+              <strong>{formData.phone || "+91 Contact"}</strong> for personalized sizing, temple craft verification, and delivery/showroom viewing scheduling.
             </p>
             <button
               onClick={() => {
@@ -226,7 +226,7 @@ export default function CartDrawer() {
                       onChange={() => setFormData({ ...formData, paymentMethod: "doorstep" })}
                       className="accent-[#580D1A]"
                     />
-                    <span>Insured Armored Doorstep Delivery with Hallmark Certificate</span>
+                    <span>Insured Doorstep Delivery with Authenticity Certificate</span>
                   </label>
                 </div>
               </div>
@@ -234,7 +234,7 @@ export default function CartDrawer() {
               <div className="pt-4 border-t border-[#DFD2BC]">
                 <div className="flex justify-between text-xs text-[#6B5E5B] mb-3">
                   <span>Selected Pieces: {cartCount}</span>
-                  <span className="font-cinzel text-[#35040D] font-bold">100% BIS 916 Pure Gold</span>
+                  <span className="font-cinzel text-[#35040D] font-bold">Original Temple Craft</span>
                 </div>
                 <button
                   type="submit"
@@ -254,7 +254,7 @@ export default function CartDrawer() {
               Your Bag is Empty
             </h4>
             <p className="text-xs text-[#5D5350] leading-relaxed max-w-xs mb-6 font-sans">
-              Explore our handcrafted 22K temple jewels, royal bridal sets, and antique kadas to add to your collection bag.
+              Explore our handcrafted South Indian temple jewels, bridal harams, and classical dance ornaments to add to your selection.
             </p>
             <button
               onClick={() => setIsCartOpen(false)}
@@ -331,7 +331,7 @@ export default function CartDrawer() {
               {/* Trust Badge */}
               <div className="flex items-center gap-2 text-[11px] text-[#3D3330] bg-[#FFFDF9] p-2.5 rounded border border-[#DFD2BC]">
                 <ShieldCheck className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <span>100% BIS Hallmarked · Tamper-proof Insured Vault Transit</span>
+                <span>Original Temple Craft · Tamper-proof Insured Transit</span>
               </div>
 
               {/* Collection Summary */}
@@ -345,9 +345,9 @@ export default function CartDrawer() {
                   <span className="text-[#35040D] font-medium">COMPLIMENTARY</span>
                 </div>
                 <div className="flex justify-between text-xs font-semibold text-[#35040D] pt-2 border-t border-[#DFD2BC]">
-                  <span>Purity Standard</span>
+                  <span>Craft Standard</span>
                   <span className="text-[#580D1A]">
-                    22K (916) Hallmark Certified
+                    Original South Indian Temple Art
                   </span>
                 </div>
               </div>

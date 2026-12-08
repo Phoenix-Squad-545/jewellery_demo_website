@@ -5,6 +5,7 @@ import ProductCard from "../components/products/ProductCard";
 import { PRODUCTS } from "../data/products";
 import { categories } from "../data/categories";
 import { Sparkles, Crown } from "lucide-react";
+import { getThumbUrl } from "../utils/imageUrl";
 
 export default function Gallery() {
   const navigate = useNavigate();
@@ -12,13 +13,10 @@ export default function Gallery() {
 
   const filterTabs = [
     { label: "All Masterpieces", key: "all" },
-    { label: "Bridal Jewellery", key: "Bridal Jewellery" },
-    { label: "Temple Jewellery", key: "Temple Jewellery" },
-    { label: "Gold Jewellery", key: "Gold Jewellery" },
-    { label: "Diamond Jewellery", key: "Diamond Jewellery" },
-    { label: "Necklaces & Harams", key: "Necklaces" },
-    { label: "Bangles & Kadas", key: "Bangles" },
-    { label: "Earrings & Jhumkas", key: "Earrings" },
+    ...categories.map((cat) => ({
+      label: cat.label,
+      key: cat.key,
+    })),
   ];
 
   const filteredProducts = useMemo(() => {
@@ -31,8 +29,9 @@ export default function Gallery() {
       {/* Royal Gallery Hero Banner */}
       <div className="relative h-[360px] md:h-[420px] overflow-hidden bg-[#240308] flex items-center justify-center">
         <img
-          src="/images/Latest_Temple/temple-jewellery-1.jpg"
+          src={getThumbUrl("/images/chutti/temple-jewellery-4.webp")}
           alt="Royal Indian Traditional Jewellery Gallery"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover opacity-35 scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#240308] via-[#35040D]/70 to-[#240308]/90" />
@@ -49,7 +48,7 @@ export default function Gallery() {
           </h1>
 
           <p className="font-cormorant italic text-lg md:text-xl text-[#DFB76C]">
-            Exquisite 22K Gold, Original Temple Kemp & Antique Polki Creations
+            Original South Indian Temple Jewellery, Kemp & Classical Bridal Creations
           </p>
 
           <div className="flex items-center justify-center gap-3 pt-2">
@@ -92,7 +91,7 @@ export default function Gallery() {
               Showing {filteredProducts.length} Royal Creations
             </span>
             <span className="text-[#A98239]">
-              ✦ 100% BIS 916 Hallmarked
+              ✦ Original Temple Craftsmanship
             </span>
           </div>
 
@@ -114,30 +113,26 @@ export default function Gallery() {
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {categories.map((cat) => (
                 <div
                   key={cat.key}
-                  onClick={() =>
-                    navigate(
-                      cat.products && cat.products.length > 0
-                        ? `/gallery/${cat.slug}/${cat.products[0]}`
-                        : `/gallery/${cat.slug}`
-                    )
-                  }
-                  className="group relative aspect-square overflow-hidden rounded-sm border border-[#E8DCC8] hover:border-[#C5A059] cursor-pointer shadow-sm hover:shadow-lg transition-all"
+                  onClick={() => navigate(`/gallery/${cat.slug}`)}
+                  className="group relative aspect-[3/2] overflow-hidden rounded-sm border border-[#E8DCC8] hover:border-[#C5A059] cursor-pointer shadow-sm hover:shadow-lg transition-all"
                 >
                   <img
-                    src={cat.image}
+                    src={getThumbUrl(cat.image)}
                     alt={cat.label}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#250308]/90 via-[#250308]/30 to-transparent" />
                   <div className="absolute bottom-3 inset-x-3 text-white text-center">
-                    <h4 className="font-cinzel text-xs font-bold tracking-wider text-[#DFB76C] group-hover:text-white transition">
+                    <h4 className="font-cinzel text-sm font-bold tracking-wider text-[#DFB76C] group-hover:text-white transition">
                       {cat.label}
                     </h4>
-                    <span className="text-[10px] text-white/70 font-sans block mt-0.5">
+                    <span className="text-[11px] text-white/75 font-sans block mt-0.5">
                       {cat.itemCount} Designs
                     </span>
                   </div>

@@ -21,7 +21,7 @@ function AppContent() {
 
   const location = useLocation();
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Show loader on route change
@@ -31,7 +31,7 @@ function AppContent() {
     const timer = setTimeout(() => {
       setLoading(false);
       document.body.style.overflow = "auto";
-    }, 600);
+    }, 1600);
 
     return () => {
       clearTimeout(timer);

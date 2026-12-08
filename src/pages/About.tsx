@@ -10,7 +10,7 @@ export default function About() {
       {/* Royal Hero Banner */}
       <div className="relative h-[360px] md:h-[420px] overflow-hidden bg-[#240308] flex items-center justify-center">
         <img
-          src="/images/set 2/RJ_001.jpg"
+          src="/images/longharam/RJ_001.webp"
           alt="Radha Gold Jewellers Heritage"
           className="absolute inset-0 w-full h-full object-cover opacity-35 scale-105"
         />

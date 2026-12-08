@@ -28,7 +28,7 @@ export default function Contact() {
       {/* Royal Hero Banner */}
       <div className="relative h-[360px] md:h-[420px] overflow-hidden bg-[#240308] flex items-center justify-center">
         <img
-          src="/images/set 2/RJ_001.jpg"
+          src="/images/necklace/GKV03701.webp"
           alt="Contact Radha Gold Jewellers"
           className="absolute inset-0 w-full h-full object-cover opacity-35 scale-105"
         />
@@ -42,7 +42,7 @@ export default function Contact() {
           </div>
 
           <h1 className="font-cinzel text-4xl md:text-5xl text-white font-extrabold tracking-tight">
-            Connect With Our Master Goldsmiths
+            Connect With Our Temple Artisans
           </h1>
 
           <p className="font-cormorant italic text-lg md:text-xl text-[#DFB76C]">
@@ -131,7 +131,7 @@ export default function Contact() {
                 Send a Royal Message
               </h2>
               <p className="text-xs text-[#5D5350] font-sans mb-8">
-                Inquire about custom bridal suites, hallmark certificate verifications, or gold melt orders.
+                Inquire about custom bridal temple sets, Bharatanatyam dance ornaments, or bespoke Nakashi orders.
               </p>
 
               {submitted ? (
@@ -212,12 +212,15 @@ export default function Contact() {
                       onChange={(e) => setFormData({ ...formData, occasion: e.target.value })}
                       className="w-full px-3.5 py-3 bg-white border border-[#DFD2BC] rounded-sm focus:outline-none focus:border-[#C5A059]"
                     >
-                      <option>Bridal Jewellery Suite</option>
-                      <option>Original Temple Jewellery</option>
-                      <option>Gold Haram & Necklaces</option>
-                      <option>Panchalogam Heritage Collection</option>
-                      <option>Royal Bangles & Kadas</option>
-                      <option>Diamond & Precious Gemstones</option>
+                      <option>Necklace</option>
+                      <option>Chutti</option>
+                      <option>Headset</option>
+                      <option>Long Haram</option>
+                      <option>Bangals</option>
+                      <option>Jimmiki</option>
+                      <option>Mattal</option>
+                      <option>Rakodi</option>
+                      <option>Earrings</option>
                       <option>Bespoke Custom Nakashi Order</option>
                     </select>
                   </div>
@@ -229,7 +232,7 @@ export default function Contact() {
                     <textarea
                       required
                       rows={4}
-                      placeholder="Please mention preferred designs, estimated gold weight or appointment dates..."
+                      placeholder="Please mention preferred temple designs, matching pieces, or appointment dates..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-3.5 py-3 bg-white border border-[#DFD2BC] rounded-sm focus:outline-none focus:border-[#C5A059]"

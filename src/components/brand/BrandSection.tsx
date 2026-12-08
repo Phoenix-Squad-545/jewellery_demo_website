@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Sparkles, Award, ShieldCheck, ChevronRight, ChevronLeft } from "lucide-react";
+import { getThumbUrl } from "../../utils/imageUrl";
 
 interface BrandSectionProps {
   showFullContent?: boolean;
@@ -9,32 +10,32 @@ interface BrandSectionProps {
 export default function BrandSection({ showFullContent = false }: BrandSectionProps) {
   const navigate = useNavigate();
 
-  // Curated showcase images strictly from set 1, set 2, set 3, and Latest_Temple
+  // Curated showcase images from verified public/images category folders
   const heritageImages = [
     {
-      src: "/images/Latest_Temple/temple-jewellery-1.jpg",
-      caption: "Original Temple Jewellery Masterpiece",
+      src: "/images/chutti/temple-jewellery-4.webp",
+      caption: "Original Temple Chutti Masterpiece",
       sub: "Hand-carved Nakashi repoussé depicting sacred deities",
     },
     {
-      src: "/images/set 1/RJ_15.png",
-      caption: "Imperial Nizam Jadau Choker",
-      sub: "24K pure gold foil insetting with syndicate uncut polki",
+      src: "/images/necklace/GKV03703.webp",
+      caption: "Royal Mylapore Kemp Temple Necklace",
+      sub: "Original temple jewellery inset with Burmese kemp stones",
     },
     {
-      src: "/images/set 2/RJ_001.jpg",
-      caption: "Royal Rajgharana Bridal Haar",
-      sub: "Heirloom craftsmanship passed down across generations",
+      src: "/images/longharam/RJ_001.webp",
+      caption: "Imperial Bridal Temple Long Haram",
+      sub: "Heirloom temple craftsmanship passed down across generations",
     },
     {
-      src: "/images/set 1/RJ_1.jpeg",
-      caption: "Sacred Panchalogam Kemp Malai",
-      sub: "Auspicious 5-metal alchemy crafted according to Agama Shastras",
+      src: "/images/rakodi/temple-jewellery-1.webp",
+      caption: "Sacred Temple Surya Rakodi",
+      sub: "Traditional bridal hair crown crafted in classical temple style",
     },
     {
-      src: "/images/set 3/003.jpg",
-      caption: "Antique Gajraj Nakashi Kada Pair",
-      sub: "Hand-embossed royal motifs in 22K hallmarked gold",
+      src: "/images/bangals/GKV03675.webp",
+      caption: "Antique Nakashi Temple Bangals",
+      sub: "Hand-embossed temple motifs carved by master Mylapore sthapatis",
     },
   ];
 
@@ -64,9 +65,11 @@ export default function BrandSection({ showFullContent = false }: BrandSectionPr
                     }`}
                   >
                     <img
-                      src={item.src}
+                      src={getThumbUrl(item.src)}
                       alt={item.caption}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#180206]/85 via-[#180206]/20 to-transparent" />
                     <div className="absolute bottom-6 inset-x-6 text-white">
@@ -146,26 +149,26 @@ export default function BrandSection({ showFullContent = false }: BrandSectionPr
             </div>
 
             <p className="text-sm text-[#3D3330] leading-relaxed font-sans">
-              For over five decades, <strong>Radha Gold Jewellers</strong> has remained the revered sanctuary of authentic South Indian temple adornments. Established in the spiritual heart of <strong>Mylapore, Chennai</strong>, our founder <strong>Mr. B. S. Balavenkataraman</strong> spearheaded the revival of classical Chola and Vijayanagara goldsmithing traditions.
+              For over five decades, <strong>Radha Gold Jewellers</strong> has remained the revered sanctuary of authentic South Indian temple adornments. Established in the spiritual heart of <strong>Mylapore, Chennai</strong>, our founder <strong>Mr. B. S. Balavenkataraman</strong> spearheaded the revival of classical Chola and Vijayanagara temple jewellery traditions.
             </p>
 
             <p className="text-sm text-[#3D3330] leading-relaxed font-sans">
-              Unlike cast or mass-machined jewellery, every creation in our boutique begins with pure 22K gold bullion, hand-beaten, chased with traditional thattal chisels, and inset with unheated natural kemp rubies and syndicate polki diamonds using ancient 24K gold foil techniques.
+              Unlike cast or mass-machined ornaments, every creation in our boutique is hand-crafted by master temple artisans, chased with traditional thattal chisels, and inset with vibrant kemp stones and natural seed pearls for weddings and classical Bharatanatyam performances.
             </p>
 
             {showFullContent && (
               <>
                 <div className="p-4 bg-[#FAF7F2] border-l-2 border-[#C5A059] rounded-r space-y-2">
                   <h4 className="font-cinzel text-xs font-bold text-[#35040D] tracking-wider uppercase">
-                    The Sacred Panchalogam & Temple Heritage
+                    Original Temple & Bharatanatyam Heritage
                   </h4>
                   <p className="text-xs text-[#5D5350] leading-relaxed">
-                    We specialize in genuine <strong>Panchalogam Kemp Jewellery</strong>—the sacred five-metal alloy prescribed in the Agamas for spiritual resonance and timeless luster—as well as aristocratic <strong>Jadau Kundan Jewellery</strong>, <strong>Imitation Dance Ornaments</strong> for classical Bharatanatyam artists, and bespoke bridal orders.
+                    We specialize in genuine <strong>Original Temple Jewellery</strong> crafted according to classical Agama traditions—from bridal <strong>Long Harams</strong>, <strong>Necklaces</strong>, and <strong>Bangals</strong> to complete <strong>Headsets</strong>, <strong>Chutti</strong>, <strong>Jimmiki</strong>, <strong>Mattal</strong>, and <strong>Rakodi</strong> suites for classical dancers and brides.
                   </p>
                 </div>
 
                 <p className="text-sm text-[#3D3330] leading-relaxed font-sans">
-                  As one of Chennai's earliest <strong>BIS Hallmark Certified Jewellery Showrooms</strong>, we uphold the strictest purity protocols, providing complete authenticity certificates and transparent melt guarantees to every patron.
+                  Renowned across India and worldwide by classical dancers, connoisseurs, and bridal families, our Mylapore flagship preserves every traditional motif—from temple towers and lotus medallions to sacred swans and peacocks.
                 </p>
               </>
             )}
@@ -186,7 +189,7 @@ export default function BrandSection({ showFullContent = false }: BrandSectionPr
                   100%
                 </span>
                 <span className="font-cinzel text-[10px] tracking-wider text-[#6B5E5B] uppercase block mt-0.5">
-                  BIS Hallmarked
+                  Handcrafted Temple Art
                 </span>
               </div>
 

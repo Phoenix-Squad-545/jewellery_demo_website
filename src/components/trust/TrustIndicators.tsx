@@ -5,27 +5,27 @@ export default function TrustIndicators() {
   const pillars = [
     {
       icon: Award,
-      title: "100% BIS Hallmarked Purity",
+      title: "Original Temple Craftsmanship",
       description:
-        "Every piece carries the official BIS 916 Hallmark with unique HUID laser engraving, verifying uncompromising gold purity.",
+        "Every ornament is handcrafted by master Mylapore temple artisans using traditional Nakashi carving and classical South Indian motifs.",
     },
     {
       icon: Gem,
-      title: "Certified Precious Gemstones",
+      title: "Authentic Kemp & Pearl Inlay",
       description:
-        "Authentic uncut Syndicate Polki, unheated Burmese Kemp rubies, Colombian emeralds, and IGI certified diamonds.",
+        "Adorned with radiant Burmese kemp stones, freshwater seed pearls, and sacred temple icons suited for brides and classical dancers.",
     },
     {
       icon: Truck,
-      title: "Fully Insured Vault Shipping",
+      title: "Safe Insured Delivery",
       description:
-        "Complimentary pan-India and international insured transit packed in tamper-evident armored security seals.",
+        "Complimentary pan-India and international insured transit packed carefully in protective heritage presentation boxes.",
     },
     {
       icon: RefreshCw,
-      title: "Lifetime Exchange & Buyback",
+      title: "Lifetime Care & Restoration",
       description:
-        "Transparent live gold rate buyback guarantee and complimentary lifetime cleaning and restoration at our boutique.",
+        "Complimentary temple finish consultation, silk-cord re-stringing, and heirloom restoration services at our Mylapore boutique.",
     },
   ];
 
@@ -39,7 +39,7 @@ export default function TrustIndicators() {
             Unwavering Patron Trust
           </div>
           <h3 className="font-cinzel text-2xl md:text-3xl text-white font-bold">
-            The Radha Gold Guarantee
+            Our Temple Heritage Promise
           </h3>
           <div className="w-12 h-px bg-[#C5A059] mx-auto mt-3" />
         </div>
@@ -67,16 +67,16 @@ export default function TrustIndicators() {
           })}
         </div>
 
-        {/* Hallmark & Certification Trust Strip */}
+        {/* Temple Heritage Trust Strip */}
         <div className="mt-12 pt-8 border-t border-[#C5A059]/20 flex flex-wrap items-center justify-center gap-8 md:gap-16 text-center text-xs text-[#DFB76C]/80 font-cinzel tracking-widest uppercase">
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> BIS 916 Pure Gold
+            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Original Temple Jewellery
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> IGI Diamond Certified
+            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Classical Dance Ornaments
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> 92.5 Sterling Silver
+            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Bridal Temple Suites
           </span>
           <span className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Founded in Mylapore 1967

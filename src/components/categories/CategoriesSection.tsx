@@ -25,12 +25,12 @@ export default function CategoriesSection() {
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#C5A059]" />
           </div>
           <p className="text-sm text-[#5D5350] font-sans">
-            Centuries of royal temple, bridal, and aristocratic Indian artistry brought to life in pure 22K hallmarked gold, uncut syndicate polki, and sacred gems.
+            Centuries of classical South Indian temple, bridal, and Bharatanatyam artistry brought to life through traditional Nakashi craftsmanship, radiant kemp stones, and sacred heritage motifs.
           </p>
         </div>
 
-        {/* 8-Card Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 9-Category Collection Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {categories.map((cat: Category) => (
             <CategoryCard
               key={cat.key}

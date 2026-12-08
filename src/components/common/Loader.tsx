@@ -3,18 +3,18 @@ import Logo from "../../assets/logo.jpg";
 
 export default function Loader() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-8 bg-[#240308] overflow-hidden">
-      {/* Background image strictly from permitted folders */}
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-8 bg-[#240308]/90 backdrop-blur-xs overflow-hidden">
+      {/* Background image from verified optimized thumbnail */}
       <img
-        src="/images/set 2/RJ_001.jpg"
+        src="/thumbs/hero/RJ_001.webp"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover opacity-20 animate-zoomInOut"
+        className="absolute inset-0 w-full h-full object-cover opacity-50 animate-zoomInOut"
       />
 
-      {/* Warm royal maroon & gold overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#240308] via-[#35040D]/80 to-[#240308]" />
-      <div className="absolute inset-0 pattern-jaali-dark opacity-40 pointer-events-none" />
+      {/* Lighter royal maroon & gold scrim */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#240308]/75 via-[#35040D]/45 to-[#240308]/65" />
+      <div className="absolute inset-0 pattern-jaali-dark opacity-15 pointer-events-none" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center gap-8">

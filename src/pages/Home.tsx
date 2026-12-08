@@ -47,7 +47,7 @@ export default function Home() {
           </h2>
 
           <p className="text-sm md:text-base text-[#FAF7F2]/80 font-sans max-w-2xl mx-auto leading-relaxed">
-            Meet our master sthapatis and gemologists at our <strong>Mylapore, Chennai showroom</strong> or book a dedicated virtual video preview session. We customize pure 22K gold temple harams, antique kadas, and bridal choker suites tailored to your wedding trousseau.
+            Meet our master temple artisans at our <strong>Mylapore, Chennai showroom</strong> or book a dedicated virtual video preview session. We customize traditional temple harams, chutti headsets, bangals, and bridal temple suites tailored to your wedding or classical dance repertoire.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -70,7 +70,7 @@ export default function Home() {
 
           <div className="pt-8 flex flex-wrap items-center justify-center gap-8 text-xs text-[#DFB76C]/90 font-cinzel tracking-wider uppercase border-t border-[#C5A059]/20">
             <span className="flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#DFB76C]" /> 100% BIS Hallmarked Purity
+              <Award className="w-4 h-4 text-[#DFB76C]" /> Original Temple Craftsmanship
             </span>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-[#DFB76C]" /> Walk-ins Welcome (Mon-Sat)

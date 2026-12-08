@@ -64,7 +64,7 @@ export default function CuratedCollectionsSection() {
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#C5A059]" />
           </div>
           <p className="text-sm text-[#5D5350] font-sans">
-            Explore authentic 22K pure gold temple ornaments, royal bridal suites, and heirloom pieces crafted with timeless discipline.
+            Explore authentic South Indian temple ornaments, bridal harams, and classical dance heirlooms crafted with timeless discipline.
           </p>
         </div>
 

@@ -6,43 +6,43 @@ import { FaWhatsapp } from "react-icons/fa";
 export default function Hero() {
   const navigate = useNavigate();
 
-  // Curated hero showcases strictly from set 1, set 2, set 3, and Latest_Temple
+  // Curated hero showcases (1440px optimized WebPs for fast loading)
   const heroSlides = [
     {
-      image: "/images/set 2/RJ_001.jpg",
-      badge: "The Royal Bridal Collection",
-      title: "Imperial Bridal Regalia",
-      subtitle: "22K Antique Polki & Temple Masterpieces",
+      image: "/thumbs/hero/RJ_001.webp",
+      badge: "The Royal Long Haram Collection",
+      title: "Imperial Temple Regalia",
+      subtitle: "Grand Temple Long Harams & Bridal Masterpieces",
       tagline: "HANDCRAFTED FOR THE NOBLE INDIAN BRIDE",
-      categoryTarget: "bridal-jewellery",
-      productTarget: "Bridal Jewellery",
+      categoryTarget: "long-haram",
+      productTarget: "Long Haram",
     },
     {
-      image: "/images/Latest_Temple/temple-jewellery-1.jpg",
+      image: "/thumbs/hero/temple-jewellery-4.webp",
       badge: "Pioneers of Temple Art Since 1967",
-      title: "Sacred Temple Jewellery",
+      title: "Sacred Chutti & Temple Art",
       subtitle: "Original Chola & Vijayanagara Heritage",
-      tagline: "DIVINELY HAND-CARVED IN PURE GOLD & KEMP",
-      categoryTarget: "temple-jewellery",
-      productTarget: "Temple Jewellery",
+      tagline: "DIVINELY HAND-CARVED IN TRADITIONAL KEMP & NAKASHI",
+      categoryTarget: "chutti",
+      productTarget: "Chutti",
     },
     {
-      image: "/images/set 1/RJ_15.png",
-      badge: "Aristocratic Rajputana & Nizam Heirlooms",
-      title: "Antique Jadau & Kundan",
-      subtitle: "24K Pure Gold Foil Syndicate Polki",
+      image: "/thumbs/hero/GKV03701.webp",
+      badge: "Aristocratic Temple Necklaces",
+      title: "Royal Kemp Temple Necklaces",
+      subtitle: "Handcrafted Kemp & Heritage Temple Collars",
       tagline: "TIMELESS ELEGANCE PASSED THROUGH GENERATIONS",
-      categoryTarget: "necklaces",
-      productTarget: "Necklaces",
+      categoryTarget: "necklace",
+      productTarget: "Necklace",
     },
     {
-      image: "/images/set 3/001.jpg",
-      badge: "Certified Precious Gemstones",
-      title: "Royal Emerald & Diamond Haar",
-      subtitle: "Zambian Emeralds & Brilliant Solitaires",
+      image: "/thumbs/hero/001.webp",
+      badge: "Classical Bridal Headwear Suites",
+      title: "Regal Temple Headsets",
+      subtitle: "Surya Pirai, Chandra Pirai & Thalaisaman",
       tagline: "MAJESTIC ORNAMENTS FOR ROYAL OCCASIONS",
-      categoryTarget: "diamond-jewellery",
-      productTarget: "Diamond Jewellery",
+      categoryTarget: "headset",
+      productTarget: "Headset",
     },
   ];
 
@@ -86,20 +86,21 @@ export default function Hero() {
               src={slide.image}
               alt={slide.title}
               loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
               className="w-full h-full object-cover object-center transition-transform duration-[12000ms] scale-105"
             />
           </div>
         ))}
 
-        {/* Deep Royal Maroon & Gold Scrim Overlay for Perfect Text Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#240308]/95 via-[#35040D]/80 to-[#240308]/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1F0206] via-transparent to-[#240308]/70" />
+        {/* Subtle Royal Maroon & Gold Scrim Overlay for Text Legibility while showcasing background images */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#240308]/75 via-[#35040D]/40 to-[#240308]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1F0206]/60 via-transparent to-[#240308]/25" />
 
         {/* Radial Gold Atmospheric Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(197,160,89,0.18)_0%,transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(197,160,89,0.14)_0%,transparent_70%)]" />
 
         {/* Traditional Jaali subtle pattern */}
-        <div className="absolute inset-0 pattern-jaali-dark opacity-40 pointer-events-none" />
+        <div className="absolute inset-0 pattern-jaali-dark opacity-10 pointer-events-none" />
       </div>
 
       {/* Main Content Container */}
@@ -134,13 +135,11 @@ export default function Hero() {
           {/* Royal CTAs */}
           <div className="flex flex-wrap items-center gap-4 pt-4 animate-fadeSlideUp">
             <button
-              onClick={() =>
-                navigate(`/gallery/${currentSlide.categoryTarget}/${currentSlide.productTarget}`)
-              }
+              onClick={() => navigate(`/gallery/${currentSlide.categoryTarget}`)}
               className="px-8 py-3.5 bg-gradient-to-r from-[#DFB76C] via-[#C5A059] to-[#A98239] text-[#240308] font-cinzel text-xs uppercase tracking-[0.25em] font-bold rounded-sm shadow-xl hover:shadow-[0_0_25px_rgba(223,183,108,0.5)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex items-center gap-2"
             >
               <Sparkles className="w-4 h-4 text-[#240308]" />
-              Explore Bridal Collection
+              Explore {currentSlide.productTarget} Collection
             </button>
 
             <button
@@ -152,11 +151,11 @@ export default function Hero() {
             </button>
           </div>
 
-          {/* Hallmark Trust Micro-features */}
+          {/* Temple Heritage Micro-features */}
           <div className="pt-6 border-t border-[#C5A059]/25 flex items-center gap-6 text-[11px] text-[#DFB76C]/90 font-cinzel tracking-wider uppercase">
-            <span>✦ 100% BIS 916 Pure Gold</span>
-            <span>✦ Certified Kemp & Polki</span>
-            <span className="hidden sm:inline">✦ Insured Worldwide Transit</span>
+            <span>✦ Original Temple Jewellery</span>
+            <span>✦ Handcrafted Kemp & Nakashi</span>
+            <span className="hidden sm:inline">✦ Bridal & Classical Dance Sets</span>
           </div>
         </div>
       </div>

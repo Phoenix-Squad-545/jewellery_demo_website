@@ -4,7 +4,7 @@ import { navigationLinks, royalCategoriesNav } from "../../data/navigation";
 import Drawer from "./Drawer";
 import logo from "../../assets/logo.jpg";
 import { useCart } from "../../context/CartContext";
-import { ShoppingBag, Search, Phone, ChevronDown, Sparkles, X, Heart } from "lucide-react";
+import { Search, Phone, ChevronDown, Sparkles, X, Heart } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { PRODUCTS, Product } from "../../data/products";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
@@ -18,7 +18,7 @@ export default function Navbar() {
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [collectionsDropdown, setCollectionsDropdown] = useState<boolean>(false);
 
-  const { cartCount, setIsCartOpen, setQuickViewProduct } = useCart();
+  const { setQuickViewProduct } = useCart();
   const dispatch = useAppDispatchHook();
   const wishlistItems = useAppSelectorHook((state) => state.wishlist.items);
   const wishlistCount = wishlistItems.length;
@@ -68,7 +68,7 @@ export default function Navbar() {
         <div className="mx-auto flex items-center gap-2 truncate">
           <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
           <span className="truncate">
-            100% BIS 916 Hallmarked Pure Gold · Handcrafted Heritage Since 1967 · Worldwide Insured Delivery
+            Original South Indian Temple Jewellery · Handcrafted Heritage Since 1967 · Worldwide Insured Delivery
           </span>
           <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
         </div>
@@ -150,7 +150,7 @@ export default function Navbar() {
                       {royalCategoriesNav.map((cat) => (
                         <Link
                           key={cat.slug}
-                          to={`/gallery/${cat.slug}/${cat.product}`}
+                          to={`/gallery/${cat.slug}`}
                           onClick={() => setCollectionsDropdown(false)}
                           className="flex items-center justify-between px-3 py-2 text-xs font-cinzel tracking-wider text-[#FAF7F2]/85 hover:text-[#DFB76C] hover:bg-[#35040D] transition"
                         >
@@ -240,24 +240,6 @@ export default function Navbar() {
                 <span className="font-medium">Inquire</span>
               </a>
 
-              {/* Royal Bag / Cart Trigger with Badge */}
-              <button
-                type="button"
-                onClick={() => setIsCartOpen(true)}
-                className="relative p-2.5 rounded-sm bg-[#240308] border border-[#C5A059] text-[#DFB76C] hover:bg-[#580D1A] transition shadow-md flex items-center gap-2 cursor-pointer"
-                aria-label="Open Royal Cart"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span className="hidden md:inline font-cinzel text-xs uppercase tracking-wider font-semibold">
-                  Bag
-                </span>
-                {cartCount > 0 && (
-                  <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#DFB76C] text-[#240308] font-mono text-[11px] font-bold flex items-center justify-center shadow-lg border border-[#240308]">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-
               {/* Mobile Menu Hamburger */}
               <button
                 onClick={() => setOpen(true)}
@@ -276,16 +258,25 @@ export default function Navbar() {
 
         {/* 3. SECONDARY ROYAL CATEGORY NAVIGATION STRIP */}
         <div className="bg-[#2B040B] border-t border-[#C5A059]/25 py-2 px-4 overflow-x-auto scrollbar-none">
-          <div className="max-w-7xl mx-auto flex items-center justify-between md:justify-center gap-4 sm:gap-8 whitespace-nowrap min-w-max">
-            {royalCategoriesNav.map((item) => (
-              <Link
-                key={item.slug}
-                to={`/gallery/${item.slug}/${item.product}`}
-                className="text-[11px] font-cinzel uppercase tracking-[0.2em] text-[#FAF7F2]/80 hover:text-[#DFB76C] transition py-1 relative hover:after:w-full after:transition-all after:duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#DFB76C]"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="max-w-7xl mx-auto flex items-center justify-start md:justify-center gap-5 sm:gap-6 lg:gap-7 whitespace-nowrap min-w-max">
+            {royalCategoriesNav.map((item) => {
+              const isActive =
+                location.pathname === `/gallery/${item.slug}` ||
+                location.pathname.startsWith(`/gallery/${item.slug}/`);
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/gallery/${item.slug}`}
+                  className={`text-[11px] font-cinzel uppercase tracking-[0.18em] transition py-1 relative after:transition-all after:duration-300 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:bg-[#DFB76C] ${
+                    isActive
+                      ? "text-[#DFB76C] font-semibold after:w-full"
+                      : "text-[#FAF7F2]/80 hover:text-[#DFB76C] after:w-0 hover:after:w-full"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </header>
@@ -304,7 +295,7 @@ export default function Navbar() {
               <input
                 type="text"
                 autoFocus
-                placeholder="Search Gold Jewellery, Temple, Bridal, Bangles, Diamonds..."
+                placeholder="Search Necklace, Chutti, Headset, Long Haram, Bangals, Jimmiki..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-transparent text-white placeholder-white/50 text-sm font-sans focus:outline-none"
@@ -321,7 +312,7 @@ export default function Navbar() {
             <div className="max-h-[60vh] overflow-y-auto p-4 divide-y divide-[#ECE3D2]">
               {searchQuery && searchResults.length === 0 ? (
                 <div className="py-8 text-center text-sm text-[#736360]">
-                  No jewels found matching "{searchQuery}". Try searching for "Temple", "Bridal", "Bangles", or "Gold".
+                  No jewels found matching "{searchQuery}". Try searching for "Necklace", "Chutti", "Long Haram", or "Jimmiki".
                 </div>
               ) : (
                 searchResults.map((product) => (
@@ -343,7 +334,7 @@ export default function Navbar() {
                         {product.name}
                       </h4>
                       <span className="text-[11px] text-[#580D1A] font-medium block">
-                        {product.weight} · 100% BIS Hallmarked
+                        Original Temple Craftsmanship · Mylapore Heritage
                       </span>
                     </div>
                   </div>
@@ -356,7 +347,7 @@ export default function Navbar() {
                     Popular Collections:
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {["Temple Jewellery", "Bridal Haar", "Kadas", "Jadau Choker", "Polki Jhumka", "Gold Haram"].map((tag) => (
+                    {["Necklace", "Chutti", "Headset", "Long Haram", "Bangals", "Jimmiki", "Mattal", "Rakodi", "Earrings"].map((tag) => (
                       <button
                         key={tag}
                         onClick={() => setSearchQuery(tag)}
