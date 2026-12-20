@@ -20,7 +20,7 @@ export default function Contact() {
 
   const handleWhatsApp = () => {
     const text = `Namaste Radha Gold Jewellers! I would like to inquire about your heritage collections and schedule a showroom appointment.`;
-    window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
+    window.open(`https://wa.me/919444000535?text=${text}`, "_blank");
   };
 
   return (
@@ -72,8 +72,9 @@ export default function Contact() {
               <h3 className="font-cinzel text-xs font-bold tracking-widest text-[#35040D] uppercase mb-1">
                 TELEPHONE
               </h3>
-              <p className="font-mono text-sm text-[#580D1A] font-semibold">044 42102844</p>
-              <p className="font-mono text-xs text-[#736360] mt-0.5">+91 94440 00535</p>
+              <p className="font-mono text-sm text-[#580D1A] font-semibold">+91 94444 75473</p>
+              <p className="font-mono text-sm text-[#580D1A] font-semibold mt-0.5">+91 94440 00535</p>
+              <p className="font-mono text-xs text-[#736360] mt-1">044 42102844</p>
             </div>
 
             {/* Location */}
@@ -85,7 +86,7 @@ export default function Contact() {
                 LOCATION
               </h3>
               <p className="text-xs text-[#3D3330] leading-relaxed font-sans">
-                72, North Mada Street, Mylapore, Chennai - 600004
+                Old No.43, New No.36, North Mada Street, Mylapore, Chennai-600004, Tamil Nadu
               </p>
             </div>
 
@@ -109,8 +110,9 @@ export default function Contact() {
               <h3 className="font-cinzel text-xs font-bold tracking-widest text-[#35040D] uppercase mb-1">
                 SHOWROOM HOURS
               </h3>
-              <p className="text-xs text-[#3D3330] font-sans font-medium">11:00 AM – 8:30 PM</p>
-              <p className="text-[10px] text-red-700 mt-0.5">Closed on Sundays</p>
+              <p className="text-xs text-[#3D3330] font-sans font-medium">10:30 AM – 2:00 PM</p>
+              <p className="text-xs text-[#3D3330] font-sans font-medium">4:00 PM – 9:00 PM</p>
+              <p className="text-[10px] text-red-700 mt-1">Sunday Holiday</p>
             </div>
           </div>
         </div>
@@ -141,7 +143,7 @@ export default function Contact() {
                     Message Dispatched Successfully
                   </h3>
                   <p className="text-xs text-[#5D5350] font-sans leading-relaxed">
-                    Thank you, <strong>{formData.name}</strong>. Our senior boutique manager will review your note and contact you at <strong>{formData.phone || formData.email}</strong> shortly.
+                    Thank you, <strong>{formData.name}</strong>. Our senior showroom manager will review your note and contact you at <strong>{formData.phone || formData.email}</strong> shortly.
                   </p>
                   <button
                     onClick={() => {
@@ -257,7 +259,7 @@ export default function Contact() {
                   className="w-full py-3 bg-[#1F4E34] text-white font-sans text-xs font-semibold rounded-sm hover:bg-[#163825] transition cursor-pointer flex items-center justify-center gap-2"
                 >
                   <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
-                  Chat Directly on WhatsApp (+91 94444 75473)
+                  Chat Directly on WhatsApp (+91 94440 00535)
                 </button>
               </div>
             </div>
@@ -280,7 +282,7 @@ export default function Contact() {
               <div className="w-full h-[420px] rounded-sm overflow-hidden border-2 border-[#C5A059] shadow-xl">
                 <iframe
                   title="Radha Gold Jewellers Showroom Map"
-                  src="https://www.google.com/maps?q=72,+North+Mada+Street,+Mylapore,+Chennai+-+600004&output=embed"
+                  src="https://www.google.com/maps?q=Radha+Gold+Jewellers,+36,+North+Mada+Street,+Mylapore,+Chennai,+Tamil+Nadu+600004&z=17&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}

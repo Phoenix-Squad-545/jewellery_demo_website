@@ -1,5 +1,5 @@
 import React from "react";
-import { ShieldCheck, Award, Truck, RefreshCw, Sparkles, Gem } from "lucide-react";
+import { ShieldCheck, Award, Truck, RefreshCw, Sparkles } from "lucide-react";
 
 export default function TrustIndicators() {
   const pillars = [
@@ -7,13 +7,7 @@ export default function TrustIndicators() {
       icon: Award,
       title: "Original Temple Craftsmanship",
       description:
-        "Every ornament is handcrafted by master Mylapore temple artisans using traditional Nakashi carving and classical South Indian motifs.",
-    },
-    {
-      icon: Gem,
-      title: "Authentic Kemp & Pearl Inlay",
-      description:
-        "Adorned with radiant Burmese kemp stones, freshwater seed pearls, and sacred temple icons suited for brides and classical dancers.",
+        "Every ornament is Handcrafted by artisans using Traditional Designs",
     },
     {
       icon: Truck,
@@ -25,7 +19,7 @@ export default function TrustIndicators() {
       icon: RefreshCw,
       title: "Lifetime Care & Restoration",
       description:
-        "Complimentary temple finish consultation, silk-cord re-stringing, and heirloom restoration services at our Mylapore boutique.",
+        "Complimentary temple finish consultation, silk-cord re-stringing, and heirloom restoration services at our Mylapore showroom.",
     },
   ];
 
@@ -44,8 +38,8 @@ export default function TrustIndicators() {
           <div className="w-12 h-px bg-[#C5A059] mx-auto mt-3" />
         </div>
 
-        {/* 4 Trust Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* 3 Trust Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pillars.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
@@ -76,10 +70,10 @@ export default function TrustIndicators() {
             <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Classical Dance Ornaments
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Bridal Temple Suites
+            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Gold, Diamond & Silver Jewellery
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Founded in Mylapore 1967
+            <ShieldCheck className="w-4 h-4 text-[#DFB76C]" /> Situated in Mylapore 1967
           </span>
         </div>
       </div>

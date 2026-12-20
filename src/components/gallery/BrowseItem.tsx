@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Eye, X } from "lucide-react";
 import { getThumbUrl } from "../../utils/imageUrl";
+import ZoomableImageViewer from "../common/ZoomableImageViewer";
 
 interface BrowseItemProps {
   image: string;
@@ -27,8 +28,8 @@ export default function BrowseItem({ image, index = 0 }: BrowseItemProps) {
 
         {/* Instant Hover View Overlay */}
         <div className="absolute inset-0 bg-[#250308]/55 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-75 ease-out gap-2 pointer-events-none">
-          <span className="w-9 h-9 rounded-full bg-[#35040D] border border-[#C5A059] flex items-center justify-center text-[#DFB76C] shadow-lg transform translate-y-1 group-hover:translate-y-0 transition-transform duration-100 ease-out">
-            <Eye className="w-4 h-4" />
+          <span className="w-8 h-8 rounded-full bg-[#35040D] border border-[#C5A059] flex items-center justify-center text-[#DFB76C] shadow-lg transform translate-y-1 group-hover:translate-y-0 transition-transform duration-100 ease-out">
+            <Eye className="w-3.5 h-3.5" />
           </span>
           <span className="font-cinzel text-[10px] tracking-[0.2em] uppercase text-[#DFB76C] font-semibold">
             View Piece
@@ -43,7 +44,7 @@ export default function BrowseItem({ image, index = 0 }: BrowseItemProps) {
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="relative max-w-4xl max-h-[85vh] bg-white border border-[#C5A059]/60 p-3 rounded-sm shadow-2xl"
+            className="relative w-full max-w-4xl bg-white border border-[#C5A059]/60 p-3 sm:p-4 rounded-sm shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -53,11 +54,11 @@ export default function BrowseItem({ image, index = 0 }: BrowseItemProps) {
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="bg-white flex items-center justify-center overflow-hidden rounded-xs">
-              <img
+            <div className="h-[65vh] sm:h-[74vh] w-full bg-white flex items-center justify-center overflow-hidden rounded-xs">
+              <ZoomableImageViewer
                 src={image}
                 alt="Radha Gold Jewellers Royal Creation"
-                className="max-h-[80vh] w-auto max-w-full object-contain mx-auto"
+                className="w-full h-full object-contain"
               />
             </div>
           </div>

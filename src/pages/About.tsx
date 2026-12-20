@@ -52,12 +52,8 @@ export default function About() {
       <section className="py-20 bg-[#FAF7F2] border-t border-[#E8DCC8]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#35040D]/5 border border-[#C5A059]/30 rounded-sm text-[#A98239] text-xs font-semibold uppercase tracking-[0.25em] mb-2">
-              <MapPin className="w-3.5 h-3.5 text-[#C5A059]" />
-              Sacred Mylapore Landmark
-            </div>
             <h2 className="font-cinzel text-3xl md:text-4xl text-[#35040D] font-bold">
-              Visit Our Flagship Boutique
+              Visit Our Flagship Showroom
             </h2>
             <div className="w-12 h-px bg-[#C5A059] mx-auto my-3" />
             <p className="text-sm text-[#5D5350] font-sans">
@@ -69,7 +65,7 @@ export default function About() {
           <div className="w-full h-[450px] overflow-hidden rounded-sm border-2 border-[#C5A059] shadow-2xl relative">
             <iframe
               title="Radha Gold Jewellers Showroom Location"
-              src="https://www.google.com/maps?q=72,+North+Mada+Street,+Mylapore,+Chennai+-+600004&output=embed"
+              src="https://www.google.com/maps?q=Radha+Gold+Jewellers,+36,+North+Mada+Street,+Mylapore,+Chennai,+Tamil+Nadu+600004&z=17&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -84,13 +80,16 @@ export default function About() {
                 <Phone className="w-5 h-5" />
               </div>
               <h3 className="font-cinzel text-xs font-bold tracking-widest text-[#35040D] uppercase mb-1">
-                TELEPHONE
+                TELEPHONE & MOBILE
               </h3>
               <p className="font-mono text-sm text-[#580D1A] font-semibold">
-                044 42102844
+                +91 94444 75473
               </p>
-              <p className="font-mono text-xs text-[#736360] mt-0.5">
+              <p className="font-mono text-sm text-[#580D1A] font-semibold mt-0.5">
                 +91 94440 00535
+              </p>
+              <p className="font-mono text-xs text-[#736360] mt-1">
+                Landline: 044 42102844
               </p>
             </div>
 
@@ -102,9 +101,9 @@ export default function About() {
                 LOCATION
               </h3>
               <p className="text-xs text-[#3D3330] leading-relaxed font-sans">
-                72, North Mada Street, Mylapore,
+                Old No.43, New No.36, North Mada Street, Mylapore,
                 <br />
-                Chennai - 600004, Tamil Nadu
+                Chennai-600004, Tamil Nadu
               </p>
             </div>
 

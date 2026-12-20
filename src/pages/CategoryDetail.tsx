@@ -12,7 +12,6 @@ import {
   ChevronRight,
   X,
   Heart,
-  Camera,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useAppDispatchHook, useAppSelectorHook } from "../redux/store";
@@ -22,6 +21,7 @@ import {
   toggleWishlist,
 } from "../redux/slices/wishlistSlice";
 import { getThumbUrl } from "../utils/imageUrl";
+import ZoomableImageViewer from "../components/common/ZoomableImageViewer";
 
 export default function CategoryDetail() {
   const navigate = useNavigate();
@@ -30,7 +30,7 @@ export default function CategoryDetail() {
   const categoryData = getCategoryBySlug(categoryParam);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const { setTryOnProduct, showToast } = useCart();
+  const { showToast } = useCart();
   const dispatch = useAppDispatchHook();
   const wishlistItems = useAppSelectorHook((state) => state.wishlist.items);
 
@@ -61,6 +61,17 @@ export default function CategoryDetail() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex, productImages.length]);
 
+  // Preload adjacent thumbnails when lightbox is open for instant Next/Prev switching
+  useEffect(() => {
+    if (selectedIndex === null || productImages.length <= 1) return;
+    const nextIdx = (selectedIndex + 1) % productImages.length;
+    const prevIdx = (selectedIndex - 1 + productImages.length) % productImages.length;
+    [nextIdx, prevIdx].forEach((idx) => {
+      const preload = new Image();
+      preload.src = getThumbUrl(productImages[idx]);
+    });
+  }, [selectedIndex, productImages]);
+
   // Redirect invalid category URLs to homepage
   if (!categoryData) {
     return <Navigate to="/" replace />;
@@ -70,10 +81,13 @@ export default function CategoryDetail() {
   const bannerImage = categoryData.image;
 
   const handleWhatsAppInquiry = (index: number) => {
+    const imgPath = productImages[index] || "";
+    const sharePath = imgPath ? getThumbUrl(imgPath) : "";
+    const imageUrl = sharePath ? `${window.location.origin}${encodeURI(sharePath)}` : "";
     const text = encodeURIComponent(
-      `Namaste Radha Gold Jewellers! I am interested in ${currentTitle} Design #${index + 1} from your temple jewellery collection. Please share availability and showroom viewing appointment details.`
+      `Namaste Radha Gold Jewellers! I am interested in ${currentTitle} Design #${index + 1} from your temple jewellery collection.${imageUrl ? `\n\nDesign Image: ${imageUrl}` : ""}\n\nPlease share availability and showroom viewing appointment details.`
     );
-    window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
+    window.open(`https://wa.me/919444000535?text=${text}`, "_blank");
   };
 
   const createPseudoProduct = (imgSrc: string, index: number): Product => ({
@@ -212,7 +226,7 @@ export default function CategoryDetail() {
                     <img
                       src={getThumbUrl(src)}
                       alt={`${currentTitle} design ${index + 1}`}
-                      loading={index < 6 ? "eager" : "lazy"}
+                      loading="eager"
                       decoding="async"
                       className="max-w-full max-h-full w-auto h-auto object-contain will-change-transform transition-transform duration-200 ease-out group-hover:scale-105"
                     />
@@ -226,38 +240,25 @@ export default function CategoryDetail() {
                       }}
                       className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer shadow-md ${
                         isWishlisted
-                          ? "bg-[#580D1A] text-[#DFB76C] border-[#DFB76C] scale-105"
-                          : "bg-[#FFFDF9]/90 text-[#6B5E5B] border-[#E8DCC8] hover:text-[#580D1A] hover:bg-white"
+                          ? "bg-white text-[#FF3040] border-[#E8DCC8] scale-105"
+                          : "bg-white/95 text-[#6B5E5B] border-[#E8DCC8] hover:text-[#FF3040] hover:bg-white"
                       }`}
                       title={isWishlisted ? "Saved in Wishlist" : "Save to Wishlist"}
                     >
-                      <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+                      <Heart className={`w-4 h-4 ${isWishlisted ? "fill-[#FF3040] text-[#FF3040]" : ""}`} />
                     </button>
 
                     {/* Hover actions */}
-                    <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center gap-1.5 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-100 ease-out">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setTryOnProduct(pseudoProd);
-                        }}
-                        className="flex-1 py-1.5 bg-[#35040D] hover:bg-[#4A0E17] text-[#DFB76C] font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer border border-[#C5A059]"
-                        title="Virtual Try-On"
-                      >
-                        <Camera className="w-3.5 h-3.5 text-[#DFB76C]" />
-                        <span>Try-On</span>
-                      </button>
-
+                    <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-center gap-1.5 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-100 ease-out">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedIndex(index);
                         }}
-                        className="py-1.5 px-2.5 bg-white/95 hover:bg-white text-[#35040D] font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer border border-[#C5A059]/40"
+                        className="py-1 px-2.5 bg-white/95 hover:bg-white text-[#35040D] font-cinzel text-[9px] tracking-wider uppercase font-semibold rounded-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer border border-[#C5A059]/40"
                       >
-                        <Eye className="w-3.5 h-3.5" />
+                        <Eye className="w-3 h-3" />
                         <span>View</span>
                       </button>
 
@@ -267,7 +268,7 @@ export default function CategoryDetail() {
                           e.stopPropagation();
                           handleWhatsAppInquiry(index);
                         }}
-                        className="p-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-sm shadow-md transition cursor-pointer"
+                        className="p-1 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-sm shadow-md transition cursor-pointer"
                         title="WhatsApp Inquiry"
                       >
                         <FaWhatsapp className="w-3.5 h-3.5" />
@@ -289,16 +290,11 @@ export default function CategoryDetail() {
                       </p>
                     </div>
 
-                    <div className="pt-3 mt-3 border-t border-[#ECE3D2] flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1 text-[11px] text-[#580D1A] font-cinzel uppercase tracking-wider font-semibold">
-                        <Sparkles className="w-3 h-3 text-[#A98239]" />
-                        <span>Heritage Design</span>
-                      </div>
-
+                    <div className="pt-3 mt-3 border-t border-[#ECE3D2] flex items-center">
                       <button
                         type="button"
                         onClick={() => handleAddToWishlist(pseudoProd, true)}
-                        className={`px-3 py-1.5 font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm border transition flex items-center gap-1 shadow-sm cursor-pointer ${
+                        className={`w-full justify-center px-3 py-2 font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm border transition flex items-center gap-1.5 shadow-sm cursor-pointer ${
                           isWishlisted
                             ? "bg-[#580D1A] text-[#DFB76C] border-[#DFB76C]"
                             : "bg-[#35040D] hover:bg-[#580D1A] text-[#DFB76C] border-[#C5A059]"
@@ -352,11 +348,11 @@ export default function CategoryDetail() {
               <ChevronRight className="w-6 h-6" />
             </button>
 
-            <div className="max-h-[70vh] w-full bg-white flex items-center justify-center overflow-hidden rounded-xs">
-              <img
+            <div className="h-[58vh] sm:h-[64vh] w-full bg-white flex items-center justify-center overflow-hidden rounded-xs">
+              <ZoomableImageViewer
                 src={currentModalImage}
                 alt={`${currentTitle} Design #${selectedIndex + 1}`}
-                className="max-h-[70vh] max-w-full object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
 
@@ -366,22 +362,11 @@ export default function CategoryDetail() {
                   {currentTitle} #{selectedIndex + 1} of {productImages.length}
                 </p>
                 <p className="text-[11px] text-[#5D5350]">
-                  {categoryData.purity} · Handcrafted in Mylapore, Chennai
+                  Handcrafted Original Temple Kemp Jewellery
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  onClick={() => {
-                    const pseudo = createPseudoProduct(currentModalImage, selectedIndex);
-                    setSelectedIndex(null);
-                    setTryOnProduct(pseudo);
-                  }}
-                  className="px-4 py-2 bg-[#FAF7F2] text-[#35040D] font-cinzel text-xs uppercase tracking-wider font-semibold rounded border border-[#C5A059] hover:bg-[#F5EFE6] transition cursor-pointer flex items-center gap-1.5"
-                >
-                  <Camera className="w-3.5 h-3.5 text-[#A98239]" />
-                  Virtual Try-On
-                </button>
 
                 {(() => {
                   const modalProd = createPseudoProduct(currentModalImage, selectedIndex);

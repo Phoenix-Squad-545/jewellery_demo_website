@@ -30,7 +30,7 @@ export const categories: Category[] = [
     key: "Necklace",
     slug: "necklace",
     label: "Necklace",
-    tagline: "Royal Chokers, Kemp Malais & Temple Collars",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Handcrafted South Indian Temple Necklaces with Burmese Kemp & Nakashi Detail",
     image: "/images/necklace/GKV03701.webp",
     images: [
@@ -65,7 +65,7 @@ export const categories: Category[] = [
       "/images/necklace/RJ_25.webp",
     ],
     itemCount: 29,
-    purity: "Original Temple Kemp Craftsmanship",
+    purity: "Handcrafted Original Temple Kemp Jewellery",
     type: "single",
     products: ["Necklace"],
   },
@@ -73,7 +73,7 @@ export const categories: Category[] = [
     key: "Chutti",
     slug: "chutti",
     label: "Chutti",
-    tagline: "Sacred Nethichutti & Temple Forehead Ornaments",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Traditional South Indian Temple Chutti Adorned with Burmese Kemp",
     image: "/images/chutti/temple-jewellery-4.webp",
     images: [
@@ -106,7 +106,7 @@ export const categories: Category[] = [
     key: "Headset",
     slug: "headset",
     label: "Headset",
-    tagline: "Bridal Surya Pirai, Chandra Pirai & Thalaisaman Suites",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Complete Classical Bharatanatyam & South Indian Bridal Headwear Sets",
     image: "/images/headset/001.webp",
     images: [
@@ -128,7 +128,7 @@ export const categories: Category[] = [
     key: "Long Haram",
     slug: "long-haram",
     label: "Long Haram",
-    tagline: "Grand Kasu Malas, Manga Malas & Bridal Harams",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Majestic Temple & Bridal Long Harams Hand-Carved in Nakashi",
     image: "/images/longharam/RJ_001.webp",
     images: [
@@ -160,7 +160,7 @@ export const categories: Category[] = [
     key: "Bangals",
     slug: "bangals",
     label: "Bangals",
-    tagline: "Nakashi Carved Cuffs, Kemp Kadas & Valayal",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Heirloom Temple Bangals & Royal Cuffs with Intricate Nakashi Work",
     image: "/images/bangals/GKV03675.webp",
     images: [
@@ -187,7 +187,7 @@ export const categories: Category[] = [
     key: "Jimmiki",
     slug: "jimmiki",
     label: "Jimmiki",
-    tagline: "Three-Tier Temple Bell Jhumkas & Pearl Drops",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Iconic South Indian Bell Jimmikis with Filigree & Kemp Stones",
     image: "/images/jimmiki/GKV03731.webp",
     images: [
@@ -206,7 +206,7 @@ export const categories: Category[] = [
     key: "Mattal",
     slug: "mattal",
     label: "Mattal",
-    tagline: "Ornate Pearl & Kemp Ear-to-Hair Temple Chains",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Classical Temple Mattal Strands Crafted to Frame Bridal Ears",
     image: "/images/mattal/GKV03698.webp",
     images: [
@@ -226,7 +226,7 @@ export const categories: Category[] = [
     key: "Rakodi",
     slug: "rakodi",
     label: "Rakodi",
-    tagline: "Divine Temple Hair Bun Crowns & Jadai Ornaments",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Hand-Chased Traditional Rakodi Adornments for Bridal Coiffure",
     image: "/images/rakodi/temple-jewellery-1.webp",
     images: [
@@ -246,7 +246,7 @@ export const categories: Category[] = [
     key: "Earrings",
     slug: "earrings",
     label: "Earrings",
-    tagline: "Chandbalis, Kemp Studs & Regal Ear Ornaments",
+    tagline: "Vintage Handcrafted Original Temple Kemp Jewellery",
     subtitle: "Timeless Handcrafted Earrings Set with Rubies, Emeralds & Pearls",
     image: "/images/earrings/GKV03693.webp",
     images: [

@@ -14,28 +14,28 @@ export default function BrandSection({ showFullContent = false }: BrandSectionPr
   const heritageImages = [
     {
       src: "/images/chutti/temple-jewellery-4.webp",
-      caption: "Original Temple Chutti Masterpiece",
-      sub: "Hand-carved Nakashi repoussé depicting sacred deities",
+      caption: "Original Temple Chutti",
+      sub: "Vintage Handcrafted Kemp Jewellery",
     },
     {
       src: "/images/necklace/GKV03703.webp",
-      caption: "Royal Mylapore Kemp Temple Necklace",
-      sub: "Original temple jewellery inset with Burmese kemp stones",
+      caption: "Original Temple Necklace",
+      sub: "Vintage Handcrafted Kemp Jewellery",
     },
     {
       src: "/images/longharam/RJ_001.webp",
-      caption: "Imperial Bridal Temple Long Haram",
-      sub: "Heirloom temple craftsmanship passed down across generations",
+      caption: "Original Temple Long Haram",
+      sub: "Vintage Handcrafted Kemp Jewellery",
     },
     {
       src: "/images/rakodi/temple-jewellery-1.webp",
-      caption: "Sacred Temple Surya Rakodi",
-      sub: "Traditional bridal hair crown crafted in classical temple style",
+      caption: "Original Temple Rakodi",
+      sub: "Vintage Handcrafted Kemp Jewellery",
     },
     {
       src: "/images/bangals/GKV03675.webp",
-      caption: "Antique Nakashi Temple Bangals",
-      sub: "Hand-embossed temple motifs carved by master Mylapore sthapatis",
+      caption: "Original Temple Bangals",
+      sub: "Vintage Handcrafted Kemp Jewellery",
     },
   ];
 
@@ -153,7 +153,7 @@ export default function BrandSection({ showFullContent = false }: BrandSectionPr
             </p>
 
             <p className="text-sm text-[#3D3330] leading-relaxed font-sans">
-              Unlike cast or mass-machined ornaments, every creation in our boutique is hand-crafted by master temple artisans, chased with traditional thattal chisels, and inset with vibrant kemp stones and natural seed pearls for weddings and classical Bharatanatyam performances.
+              Unlike cast or mass-machined ornaments, every creation in our showroom is hand-crafted by master temple artisans, chased with traditional thattal chisels, and inset with vibrant kemp stones and natural seed pearls for weddings and classical Bharatanatyam performances.
             </p>
 
             {showFullContent && (

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, ChevronLeft, ChevronRight, Crown } from "lucide-react";
+import { Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
 export default function Hero() {
@@ -10,37 +10,29 @@ export default function Hero() {
   const heroSlides = [
     {
       image: "/thumbs/hero/RJ_001.webp",
-      badge: "The Royal Long Haram Collection",
-      title: "Imperial Temple Regalia",
-      subtitle: "Grand Temple Long Harams & Bridal Masterpieces",
-      tagline: "HANDCRAFTED FOR THE NOBLE INDIAN BRIDE",
+      title: "Original Temple Long Haram",
+      subtitle: "Vintage Handcrafted Kemp Jewellery",
       categoryTarget: "long-haram",
       productTarget: "Long Haram",
     },
     {
       image: "/thumbs/hero/temple-jewellery-4.webp",
-      badge: "Pioneers of Temple Art Since 1967",
-      title: "Sacred Chutti & Temple Art",
-      subtitle: "Original Chola & Vijayanagara Heritage",
-      tagline: "DIVINELY HAND-CARVED IN TRADITIONAL KEMP & NAKASHI",
+      title: "Original Temple Chutti",
+      subtitle: "Vintage Handcrafted Kemp Jewellery",
       categoryTarget: "chutti",
       productTarget: "Chutti",
     },
     {
-      image: "/thumbs/hero/GKV03701.webp",
-      badge: "Aristocratic Temple Necklaces",
-      title: "Royal Kemp Temple Necklaces",
-      subtitle: "Handcrafted Kemp & Heritage Temple Collars",
-      tagline: "TIMELESS ELEGANCE PASSED THROUGH GENERATIONS",
+      image: "/thumbs/hero/RJ_7.webp",
+      title: "Original Temple Necklaces",
+      subtitle: "Vintage Handcrafted Kemp Jewellery",
       categoryTarget: "necklace",
       productTarget: "Necklace",
     },
     {
       image: "/thumbs/hero/001.webp",
-      badge: "Classical Bridal Headwear Suites",
-      title: "Regal Temple Headsets",
-      subtitle: "Surya Pirai, Chandra Pirai & Thalaisaman",
-      tagline: "MAJESTIC ORNAMENTS FOR ROYAL OCCASIONS",
+      title: "Original Temple Headsets",
+      subtitle: "Vintage Handcrafted Kemp Jewellery",
       categoryTarget: "headset",
       productTarget: "Headset",
     },
@@ -63,7 +55,7 @@ export default function Hero() {
 
   const handleConsultation = () => {
     const text = `Namaste Radha Gold Jewellers! I would like to schedule a private bridal jewellery consultation for my upcoming wedding/festival celebrations.`;
-    window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
+    window.open(`https://wa.me/919444000535?text=${text}`, "_blank");
   };
 
   return (
@@ -106,14 +98,6 @@ export default function Hero() {
       {/* Main Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
         <div key={animKey} className="max-w-2xl lg:max-w-3xl space-y-6">
-          {/* Top Royal Kicker */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-[#35040D]/90 border border-[#C5A059] shadow-lg animate-fadeSlideUp">
-            <Crown className="w-4 h-4 text-[#DFB76C]" />
-            <span className="font-cinzel text-xs font-semibold text-[#DFB76C] tracking-[0.25em] uppercase">
-              {currentSlide.badge}
-            </span>
-          </div>
-
           {/* Heritage Headline */}
           <div className="space-y-2 animate-fadeSlideUp">
             <p className="font-cormorant italic text-xl md:text-2xl text-[#DFB76C] font-semibold tracking-wide">
@@ -126,11 +110,6 @@ export default function Hero() {
               </span>
             </h1>
           </div>
-
-          {/* Subtitle / Tagline */}
-          <p className="text-xs sm:text-sm tracking-[0.18em] text-[#FAF7F2]/80 uppercase font-sans max-w-xl animate-fadeSlideUp">
-            {currentSlide.tagline}
-          </p>
 
           {/* Royal CTAs */}
           <div className="flex flex-wrap items-center gap-4 pt-4 animate-fadeSlideUp">
@@ -149,13 +128,6 @@ export default function Hero() {
               <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
               Book Consultation
             </button>
-          </div>
-
-          {/* Temple Heritage Micro-features */}
-          <div className="pt-6 border-t border-[#C5A059]/25 flex items-center gap-6 text-[11px] text-[#DFB76C]/90 font-cinzel tracking-wider uppercase">
-            <span>✦ Original Temple Jewellery</span>
-            <span>✦ Handcrafted Kemp & Nakashi</span>
-            <span className="hidden sm:inline">✦ Bridal & Classical Dance Sets</span>
           </div>
         </div>
       </div>

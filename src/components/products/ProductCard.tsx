@@ -1,7 +1,7 @@
 import React from "react";
 import { Product } from "../../data/products";
 import { useCart } from "../../context/CartContext";
-import { Eye, Sparkles, Heart, Camera } from "lucide-react";
+import { Eye, Sparkles, Heart } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
 import { addToWishlist, setWishlistOpen, toggleWishlist } from "../../redux/slices/wishlistSlice";
@@ -12,8 +12,8 @@ interface ProductCardProps {
   onOpenTryOn?: (product: Product) => void;
 }
 
-export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) {
-  const { setQuickViewProduct, setTryOnProduct, showToast } = useCart();
+export default function ProductCard({ product }: ProductCardProps) {
+  const { setQuickViewProduct, showToast } = useCart();
   const dispatch = useAppDispatchHook();
  
   
@@ -22,21 +22,17 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
 
   const handleWhatsApp = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const text = `Namaste Radha Gold Jewellers! I am interested in *${product.name}* (${product.category} · ${product.purity}) from your collection. Please share availability and appointment details.`;
-    window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
+    const sharePath = getThumbUrl(product.image);
+    const imageUrl = sharePath ? `${window.location.origin}${encodeURI(sharePath)}` : "";
+    const text = encodeURIComponent(
+      `Namaste Radha Gold Jewellers! I am interested in *${product.name}* (${product.category} · ${product.purity}) from your collection.${imageUrl ? `\n\nDesign Image: ${imageUrl}` : ""}\n\nPlease share availability and appointment details.`
+    );
+    window.open(`https://wa.me/919444000535?text=${text}`, "_blank");
   };
 
   const handleToggleWishlist = (e: React.MouseEvent) => {
     e.stopPropagation();
     dispatch(toggleWishlist(product));
-  };
-
-  const handleTryOn = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setTryOnProduct(product);
-    if (onOpenTryOn) {
-      onOpenTryOn(product);
-    }
   };
 
   return (
@@ -70,27 +66,16 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
           aria-label={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
           className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer shadow-md ${
             isWishlisted
-              ? "bg-[#580D1A] text-[#DFB76C] border-[#DFB76C] scale-105"
-              : "bg-[#FFFDF9]/90 text-[#6B5E5B] border-[#E8DCC8] hover:text-[#580D1A] hover:bg-white hover:scale-105"
+              ? "bg-white text-[#FF3040] border-[#E8DCC8] scale-105"
+              : "bg-white/95 text-[#6B5E5B] border-[#E8DCC8] hover:text-[#FF3040] hover:bg-white hover:scale-105"
           }`}
           title={isWishlisted ? "Saved to Wishlist" : "Add to Wishlist"}
         >
-          <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+          <Heart className={`w-4 h-4 ${isWishlisted ? "fill-[#FF3040] text-[#FF3040]" : ""}`} />
         </button>
 
         {/* Hover Quick Action Buttons */}
-        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center gap-1.5 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-100 ease-out">
-          {/* Virtual Try-On Button */}
-          <button
-            type="button"
-            onClick={handleTryOn}
-            className="flex-1 py-1.5 bg-[#35040D] hover:bg-[#4A0E17] text-[#DFB76C] font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer border border-[#C5A059]"
-            title="Virtual Try-On AR Mirror"
-          >
-            <Camera className="w-3.5 h-3.5 text-[#DFB76C]" />
-            <span>Try-On</span>
-          </button>
-
+        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-center gap-1.5 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-100 ease-out">
           {/* Quick View Button */}
           <button
             type="button"
@@ -98,10 +83,10 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
               e.stopPropagation();
               setQuickViewProduct(product);
             }}
-            className="py-1.5 px-2.5 bg-white/95 hover:bg-white text-[#35040D] font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer border border-[#C5A059]/40"
+            className="py-1 px-2.5 bg-white/95 hover:bg-white text-[#35040D] font-cinzel text-[9px] tracking-wider uppercase font-semibold rounded-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer border border-[#C5A059]/40"
             title="Quick View"
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="w-3 h-3" />
             <span>View</span>
           </button>
 
@@ -109,7 +94,7 @@ export default function ProductCard({ product, onOpenTryOn }: ProductCardProps) 
           <button
             type="button"
             onClick={handleWhatsApp}
-            className="p-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-sm shadow-md transition cursor-pointer"
+            className="p-1 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-sm shadow-md transition cursor-pointer"
             title="Inquire on WhatsApp"
             aria-label="Inquire on WhatsApp"
           >

@@ -151,7 +151,7 @@ export default function VirtualTryOnModal({ product, onClose }: VirtualTryOnModa
   const handleWhatsAppConsultation = () => {
     if (!selectedProduct) return;
     const text = `Namaste Radha Gold Jewellers! I just tried on *${selectedProduct.name}* using your Virtual Try-On AR Mirror. I would like to book a private viewing or customize this piece.`;
-    window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
+    window.open(`https://wa.me/919444000535?text=${text}`, "_blank");
   };
 
   if (!selectedProduct) return null;

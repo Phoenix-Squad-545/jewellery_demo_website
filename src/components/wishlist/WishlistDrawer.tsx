@@ -1,10 +1,11 @@
 import React from "react";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
 import { removeFromWishlist, setWishlistOpen, clearWishlist } from "../../redux/slices/wishlistSlice";
-import { X, Heart, Trash2, Camera } from "lucide-react";
+import { X, Heart, Trash2 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { getThumbUrl } from "../../utils/imageUrl";
 
-export default function WishlistDrawer({ onOpenTryOn }: { onOpenTryOn?: (product: any) => void }) {
+export default function WishlistDrawer(_props: { onOpenTryOn?: (product: any) => void }) {
   const dispatch = useAppDispatchHook();
   const { items, isWishlistOpen } = useAppSelectorHook((state) => state.wishlist);
 
@@ -13,11 +14,17 @@ export default function WishlistDrawer({ onOpenTryOn }: { onOpenTryOn?: (product
   const handleInquireAll = () => {
     if (items.length === 0) return;
     const piecesList = items
-      .map((item, idx) => `${idx + 1}. ${item.name} (${item.category} · ${item.purity})`)
-      .join("%0A");
+      .map((item, idx) => {
+        const sharePath = getThumbUrl(item.image);
+        const imageUrl = sharePath ? `${window.location.origin}${encodeURI(sharePath)}` : "";
+        return `${idx + 1}. ${item.name} (${item.category} · ${item.purity})${imageUrl ? `\n   Image: ${imageUrl}` : ""}`;
+      })
+      .join("\n");
 
-    const message = `Namaste Radha Gold Jewellers!%0A%0AI have saved the following pieces in my wishlist from your website:%0A${piecesList}%0A%0APlease assist me with availability and showroom viewing at Mylapore.`;
-    window.open(`https://wa.me/919444475473?text=${message}`, "_blank");
+    const message = encodeURIComponent(
+      `Namaste Radha Gold Jewellers!\n\nI have saved the following pieces in my wishlist from your website:\n${piecesList}\n\nPlease assist me with availability and showroom viewing at Mylapore.`
+    );
+    window.open(`https://wa.me/919444000535?text=${message}`, "_blank");
   };
 
   return (
@@ -98,19 +105,6 @@ export default function WishlistDrawer({ onOpenTryOn }: { onOpenTryOn?: (product
 
                     {/* Actions */}
                     <div className="flex items-center gap-2 mt-3">
-
-                      {onOpenTryOn && (
-                        <button
-                          onClick={() => {
-                            dispatch(setWishlistOpen(false));
-                            onOpenTryOn(product);
-                          }}
-                          className="px-2.5 py-1.5 bg-white text-[#35040D] font-cinzel text-[10px] tracking-wider uppercase font-semibold rounded-sm border border-[#C5A059]/50 hover:bg-[#FAF7F2] transition flex items-center gap-1 cursor-pointer"
-                        >
-                          <Camera className="w-3 h-3 text-[#A98239]" />
-                          Try-On
-                        </button>
-                      )}
 
                       <button
                         onClick={() => dispatch(removeFromWishlist(product.id))}

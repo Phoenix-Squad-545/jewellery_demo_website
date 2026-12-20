@@ -28,9 +28,9 @@ export default function ContactStrip() {
 
           <p className="text-white/60 text-sm leading-relaxed mt-6">
 
-            72, North Mada Street, <br />
-            Mylapore <br />
-            Chennai — 600004
+            Old No.43, New No.36, North Mada Street, <br />
+            Mylapore, Chennai-600004, <br />
+            Tamil Nadu
 
           </p>
 
@@ -83,13 +83,13 @@ export default function ContactStrip() {
             <p className="text-sm text-gray-600 mt-3">
 
               Monday to Saturday <br />
-              10:00 AM to 8:30 PM
+              10:30 AM to 2:00 PM &amp; 4:00 PM to 9:00 PM
 
             </p>
 
             <span className="text-xs text-gray-400">
 
-              Closed on Sundays
+              Sunday Holiday
 
             </span>
 

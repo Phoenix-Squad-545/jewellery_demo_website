@@ -84,7 +84,7 @@ export default function Drawer({ open, setOpen }: DrawerProps) {
               onClick={() => setOpen(false)}
               className="block hover:text-[#DFB76C] transition py-1"
             >
-              Mylapore Boutique & Map
+              Mylapore Showroom & Map
             </Link>
           </div>
 
@@ -116,15 +116,15 @@ export default function Drawer({ open, setOpen }: DrawerProps) {
           <div className="p-4 bg-[#1F0206] rounded border border-[#C5A059]/25 text-xs space-y-2.5 text-[#FAF7F2]/80 font-sans">
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#DFB76C] shrink-0 mt-0.5" />
-              <span>72, North Mada Street, Mylapore, Chennai - 600004</span>
+              <span>Old No.43, New No.36, North Mada Street, Mylapore, Chennai-600004, Tamil Nadu</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-[#DFB76C] shrink-0" />
-              <span>044 42102844 / +91 94440 00535</span>
+              <span>+91 94444 75473 / +91 94440 00535</span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <Clock className="w-4 h-4 text-[#DFB76C] shrink-0" />
-              <span>Mon - Sat: 11:00 AM - 8:30 PM (Sun Closed)</span>
+            <div className="flex items-start gap-2.5">
+              <Clock className="w-4 h-4 text-[#DFB76C] shrink-0 mt-0.5" />
+              <span>Mon - Sat: 10:30 AM - 2:00 PM &amp; 4:00 PM - 9:00 PM (Sunday Holiday)</span>
             </div>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function Drawer({ open, setOpen }: DrawerProps) {
         {/* Footer WhatsApp Button */}
         <div className="p-4 border-t border-[#C5A059]/30 bg-[#35040D]">
           <a
-            href="https://wa.me/919444475473"
+            href="https://wa.me/919444000535"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans text-xs font-semibold rounded-sm transition flex items-center justify-center gap-2"

@@ -1,21 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Mail, Phone, MapPin, Clock, ShieldCheck, Sparkles, Send } from "lucide-react";
+import { Facebook, Instagram, Mail, Phone, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Logo from "../../assets/logo.jpg";
 import { royalCategoriesNav } from "../../data/navigation";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  };
 
   return (
     <footer className="bg-[#240308] text-[#FAF7F2] border-t-2 border-[#C5A059] relative overflow-hidden pattern-jaali-dark">
@@ -46,39 +36,29 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="text-xs text-[#FAF7F2]/75 leading-relaxed font-sans max-w-sm">
-              Founded in 1967 in <strong>Mylapore, Chennai</strong> by <strong>Mr. B. S. Balavenkataraman</strong>, pioneer of Original Temple Jewellery. For over 58 years, we have preserved sacred Chola Nakashi artistry, classical Bharatanatyam dance ornaments, and authentic South Indian temple jewellery heirlooms.
-            </p>
-
-            {/* Newsletter for Royal Previews */}
-            <div className="pt-2">
-              <span className="font-cinzel text-xs text-[#DFB76C] font-semibold tracking-wider block mb-2">
-                Join the Private Royal Salon
-              </span>
-              {subscribed ? (
-                <div className="p-2.5 bg-[#35040D] border border-[#C5A059] rounded-sm text-xs text-[#DFB76C] flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#DFB76C]" />
-                  <span>Thank you. You will receive private bridal preview invitations.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex gap-2 max-w-sm">
-                  <input
-                    type="email"
-                    required
-                    placeholder="Enter your email for private catalogs"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 px-3 py-2 text-xs bg-[#1A0205] border border-[#C5A059]/40 rounded-sm text-white placeholder-white/40 focus:outline-none focus:border-[#DFB76C]"
-                  />
-                  <button
-                    type="submit"
-                    className="px-3.5 py-2 bg-[#35040D] text-[#DFB76C] border border-[#C5A059] hover:bg-[#580D1A] transition rounded-sm text-xs cursor-pointer flex items-center"
-                    aria-label="Subscribe"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
+            <div className="space-y-2.5 max-w-md">
+              <p className="text-xs text-[#FAF7F2]/75 leading-relaxed font-sans">
+                Founded in 1967 in <strong>Mylapore, Chennai</strong> by <strong>Mr. B. S. Balavenkataraman</strong>, pioneer of Original Temple Jewellery. For over 58 years, we have preserved:
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#FAF7F2]/75 font-sans">
+                {[
+                  "Pure gold jewellery",
+                  "Certified Diamond jewellery",
+                  "Silver jewellery",
+                  "Silver articles",
+                  "Original Temple kemp jewellery",
+                  "Panchalogam temple jewellery",
+                  "Jadau kundan jewellery",
+                  "Artificial dance jewellery",
+                  "Bridal jewellery",
+                  "Fashion jewellery",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-1.5">
+                    <span className="text-[#A98239]">✦</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -130,23 +110,6 @@ export default function Footer() {
                   Mylapore Store Directions
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://wa.me/919444475473?text=Namaste!%20I%20would%20like%20to%20book%20a%20bridal%20appointment."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#DFB76C] transition-colors flex items-center gap-1"
-                >
-                  <FaWhatsapp className="text-[#25D366] text-xs" />
-                  <span>Bridal Appointments</span>
-                </a>
-              </li>
-              <li>
-                <span className="text-white/50">Custom Nakashi Orders</span>
-              </li>
-              <li>
-                <span className="text-white/50">Bharatanatyam Dance Sets</span>
-              </li>
             </ul>
           </div>
 
@@ -160,15 +123,16 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#DFB76C] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  72, North Mada Street, Mylapore, Chennai - 600004, Tamil Nadu, India.
+                  Old No.43, New No.36, North Mada Street, Mylapore, Chennai-600004, Tamil Nadu.
                 </p>
               </div>
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#DFB76C] shrink-0" />
                 <div>
-                  <p>044 42102844</p>
+                  <p>+91 94444 75473</p>
                   <p>+91 94440 00535</p>
+                  <p className="text-[11px] text-white/60">044 42102844</p>
                 </div>
               </div>
 
@@ -185,8 +149,9 @@ export default function Footer() {
               <div className="flex items-start gap-2.5 pt-1">
                 <Clock className="w-4 h-4 text-[#DFB76C] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-medium text-[#DFB76C]">Mon - Sat: 11:00 AM - 8:30 PM</p>
-                  <p className="text-[11px] text-white/50">Sundays Closed</p>
+                  <p className="font-medium text-[#DFB76C]">Mon - Sat: 10:30 AM - 2:00 PM</p>
+                  <p className="font-medium text-[#DFB76C]">&amp; 4:00 PM - 9:00 PM</p>
+                  <p className="text-[11px] text-white/50">Sunday Holiday</p>
                 </div>
               </div>
             </div>
@@ -210,7 +175,7 @@ export default function Footer() {
           {/* Social Icons */}
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/919444475473"
+              href="https://wa.me/919444000535"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"

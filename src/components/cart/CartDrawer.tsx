@@ -38,7 +38,7 @@ export default function CartDrawer() {
 
     const message = `Namaste Radha Gold Jewellers!%0A%0AI would like to order/inquire about the following temple jewellery pieces from your website:%0A${itemsList}%0A%0APlease assist me with craftsmanship details, custom sizing, and showroom viewing/insured delivery appointment.`;
 
-    window.open(`https://wa.me/919444475473?text=${message}`, "_blank");
+    window.open(`https://wa.me/919444000535?text=${message}`, "_blank");
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {

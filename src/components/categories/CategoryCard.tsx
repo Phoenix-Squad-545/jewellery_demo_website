@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getThumbUrl } from "../../utils/imageUrl";
 
 interface CategoryCardProps {
@@ -17,7 +17,6 @@ export default function CategoryCard({
   tagline,
   image,
   slug,
-  itemCount,
   products,
 }: CategoryCardProps) {
   const navigate = useNavigate();
@@ -56,21 +55,8 @@ export default function CategoryCard({
         {/* Elegant Gradient Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#250308]/90 via-[#250308]/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-150" />
 
-        {/* Top Count Badge */}
-        {itemCount && (
-          <div className="absolute top-3 right-3 z-10">
-            <span className="text-[10px] font-sans font-semibold tracking-wider text-[#DFB76C] bg-[#35040D]/90 px-2.5 py-1 rounded-sm border border-[#C5A059]/40 backdrop-blur-sm">
-              {itemCount} Designs
-            </span>
-          </div>
-        )}
-
         {/* Floating Content at Bottom */}
         <div className="absolute bottom-4 inset-x-4 z-10 text-white">
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#DFB76C] font-semibold mb-1">
-            <Sparkles className="w-3 h-3 text-[#DFB76C]" />
-            Heritage Treasury
-          </div>
 
           <h3 className="font-cinzel text-lg md:text-xl font-bold text-white group-hover:text-[#DFB76C] transition-colors duration-150">
             {label}

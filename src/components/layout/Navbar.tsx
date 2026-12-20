@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navigationLinks, royalCategoriesNav } from "../../data/navigation";
 import Drawer from "./Drawer";
@@ -7,6 +7,8 @@ import { useCart } from "../../context/CartContext";
 import { Search, Phone, ChevronDown, Sparkles, X, Heart } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { PRODUCTS, Product } from "../../data/products";
+import { categories } from "../../data/categories";
+import { getThumbUrl } from "../../utils/imageUrl";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
 import { setWishlistOpen } from "../../redux/slices/wishlistSlice";
 
@@ -34,22 +36,47 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Search logic
+  const allSearchProducts = useMemo<Product[]>(() => {
+    return categories.flatMap((cat) =>
+      cat.images.map((imgSrc, index) => {
+        const existing = PRODUCTS.find((p) => p.image === imgSrc);
+        if (existing) return existing;
+        return {
+          id: `item-${cat.slug}-${index + 1}`,
+          name: `${cat.label} Design #${index + 1}`,
+          category: cat.key,
+          categorySlug: cat.slug,
+          collections: ["bestseller"],
+          price: 0,
+          image: imgSrc,
+          purity: cat.purity,
+          weight: "Handcrafted Temple Finish",
+          description: `Authentic handcrafted South Indian temple ${cat.label} featuring traditional Nakashi detailing and kemp artistry.`,
+          hallmark: "Original Temple Craft",
+          inStock: true,
+        } satisfies Product;
+      })
+    );
+  }, []);
+
+  // Search logic across full gallery collections
   useEffect(() => {
     if (!searchQuery.trim()) {
       setSearchResults([]);
       return;
     }
-    const q = searchQuery.toLowerCase();
-    const matches = PRODUCTS.filter(
+    const q = searchQuery.trim().toLowerCase();
+    const matches = allSearchProducts.filter(
       (p) =>
+        `original temple ${p.category.toLowerCase()}`.includes(q) ||
+        "vintage handcrafted original temple kemp jewellery".includes(q) ||
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.purity.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q)
     );
     setSearchResults(matches);
-  }, [searchQuery]);
+  }, [searchQuery, allSearchProducts]);
 
   const handleSearchResultClick = (product: Product) => {
     setSearchOpen(false);
@@ -62,7 +89,7 @@ export default function Navbar() {
       {/* 1. TOP ROYAL ANNOUNCEMENT STRIP */}
       <div className="bg-[#240308] text-[#DFB76C] text-[11px] font-cinzel py-1.5 px-4 text-center tracking-widest border-b border-[#C5A059]/30 flex items-center justify-between z-50 relative">
         <div className="hidden sm:flex items-center gap-2 text-white/70 text-[10px] font-sans">
-          <span>Mylapore Showroom: 11:00 AM - 8:30 PM</span>
+          <span>Mylapore Showroom: 10:30 AM - 2:00 PM &amp; 4:00 PM - 9:00 PM</span>
         </div>
 
         <div className="mx-auto flex items-center gap-2 truncate">
@@ -75,13 +102,17 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-4 text-[10px] font-sans text-white/80 shrink-0">
           <a
-            href="https://wa.me/919444475473"
+            href="https://wa.me/919444000535"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 hover:text-[#DFB76C] transition"
           >
             <FaWhatsapp className="text-[#25D366]" />
-            <span>+91 94444 75473</span>
+            <span>+91 94440 00535</span>
+          </a>
+          <span className="text-white/30">|</span>
+          <a href="tel:+919444475473" className="hover:text-[#DFB76C] transition">
+            +91 94444 75473
           </a>
         </div>
       </div>
@@ -195,7 +226,7 @@ export default function Navbar() {
                     : "text-[#FAF7F2]/90 hover:text-[#DFB76C]"
                 }`}
               >
-                Mylapore Boutique
+                Mylapore Showroom
               </Link>
             </nav>
 
@@ -230,7 +261,7 @@ export default function Navbar() {
 
               {/* WhatsApp Quick Consultation */}
               <a
-                href="https://wa.me/919444475473?text=Namaste%20Radha%20Gold%20Jewellers!%20I%20would%20like%20to%20inquire%20about%20your%20heritage%20jewellery%20collections."
+                href="https://wa.me/919444000535?text=Namaste%20Radha%20Gold%20Jewellers!%20I%20would%20like%20to%20inquire%20about%20your%20heritage%20jewellery%20collections."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#1F4E34] text-white text-xs font-sans hover:bg-[#163825] transition shadow-sm"
@@ -322,19 +353,18 @@ export default function Navbar() {
                     className="py-3 flex items-center gap-4 hover:bg-[#FAF7F2] p-2 rounded cursor-pointer transition"
                   >
                     <img
-                      src={product.image}
-                      alt={product.name}
+                      src={getThumbUrl(product.image)}
+                      alt={`Original Temple ${product.category}`}
+                      loading="eager"
+                      decoding="async"
                       className="w-14 h-14 object-cover rounded border border-[#DFD2BC]"
                     />
                     <div className="flex-1 min-w-0">
-                      <span className="text-[10px] uppercase tracking-wider text-[#A98239] font-semibold block">
-                        {product.category} · {product.purity}
-                      </span>
                       <h4 className="font-cinzel text-xs font-bold text-[#35040D] truncate">
-                        {product.name}
+                        Original Temple {product.category}
                       </h4>
                       <span className="text-[11px] text-[#580D1A] font-medium block">
-                        Original Temple Craftsmanship · Mylapore Heritage
+                        Vintage Handcrafted Original Temple Kemp Jewellery
                       </span>
                     </div>
                   </div>

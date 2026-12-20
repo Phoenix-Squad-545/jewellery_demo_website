@@ -1,15 +1,17 @@
 import React from "react";
 import { useCart } from "../../context/CartContext";
-import { X, Sparkles, Check, Heart, Camera } from "lucide-react";
+import { X, Sparkles, Check, Heart } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useAppDispatchHook, useAppSelectorHook } from "../../redux/store";
 import { addToWishlist, setWishlistOpen, toggleWishlist } from "../../redux/slices/wishlistSlice";
+import ZoomableImageViewer from "../common/ZoomableImageViewer";
+import { getThumbUrl } from "../../utils/imageUrl";
 
 interface QuickViewModalProps {
   onOpenTryOn?: (product: any) => void;
 }
 
-export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
+export default function QuickViewModal(_props: QuickViewModalProps) {
   const { quickViewProduct, setQuickViewProduct, showToast } = useCart();
   const dispatch = useAppDispatchHook();
 
@@ -23,16 +25,12 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
   const product = quickViewProduct;
 
   const handleWhatsAppInquiry = () => {
-    const text = `Namaste Radha Gold Jewellers!%0A%0AI am inquiring about the *${product.name}* (${product.category} · ${product.purity}) listed on your website.%0A%0APlease share more photos, availability, and Mylapore showroom viewing appointment details.`;
-    window.open(`https://wa.me/919444475473?text=${text}`, "_blank");
-  };
-
-  const handleTryOn = () => {
-    const current = product;
-    setQuickViewProduct(null);
-    if (onOpenTryOn) {
-      onOpenTryOn(current);
-    }
+    const sharePath = getThumbUrl(product.image);
+    const imageUrl = sharePath ? `${window.location.origin}${encodeURI(sharePath)}` : "";
+    const text = encodeURIComponent(
+      `Namaste Radha Gold Jewellers!\n\nI am inquiring about the *${product.name}* (${product.category} · ${product.purity}) listed on your website.${imageUrl ? `\n\nDesign Image: ${imageUrl}` : ""}\n\nPlease share more photos, availability, and Mylapore showroom viewing appointment details.`
+    );
+    window.open(`https://wa.me/919444000535?text=${text}`, "_blank");
   };
 
   return (
@@ -57,10 +55,10 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
         {/* Left: Product Image */}
         <div className="md:w-1/2 bg-white p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#C5A059]/25 relative">
           <div className="relative aspect-square w-full max-w-[340px] overflow-hidden rounded shadow-sm border border-[#C5A059]/30 bg-white">
-            <img
+            <ZoomableImageViewer
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
+              className="w-full h-full object-contain"
             />
           </div>
 
@@ -84,12 +82,12 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
                 onClick={() => dispatch(toggleWishlist(product))}
                 className={`p-1.5 rounded-full border transition cursor-pointer ${
                   isWishlisted
-                    ? "bg-[#580D1A] text-[#DFB76C] border-[#DFB76C]"
-                    : "text-[#6B5E5B] border-[#DFD2BC] hover:text-[#580D1A]"
+                    ? "bg-white text-[#FF3040] border-[#DFD2BC] shadow-sm"
+                    : "bg-white text-[#6B5E5B] border-[#DFD2BC] hover:text-[#FF3040]"
                 }`}
                 title={isWishlisted ? "Saved to Wishlist" : "Save to Wishlist"}
               >
-                <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+                <Heart className={`w-4 h-4 ${isWishlisted ? "fill-[#FF3040] text-[#FF3040]" : ""}`} />
               </button>
             </div>
 
@@ -138,16 +136,7 @@ export default function QuickViewModal({ onOpenTryOn }: QuickViewModalProps) {
 
           {/* Action Buttons */}
           <div className="space-y-2.5 pt-2">
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleTryOn}
-                className="w-full py-2.5 bg-[#FAF7F2] hover:bg-white text-[#35040D] font-cinzel text-xs tracking-wider uppercase font-semibold border border-[#C5A059] rounded-sm transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-              >
-                <Camera className="w-4 h-4 text-[#A98239]" />
-                Virtual Try-On
-              </button>
-
+            <div>
               <button
                 type="button"
                 onClick={() => {

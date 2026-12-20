@@ -17,7 +17,7 @@ export default function CategoriesSection() {
             Imperial Taxonomy
           </div>
           <h2 className="font-cinzel text-3xl md:text-4xl text-[#35040D] font-bold tracking-tight">
-            Traditional Indian Jewellery Collections
+            Traditional Temple Jewellery Collections
           </h2>
           <div className="flex items-center justify-center gap-3 my-4">
             <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#C5A059]" />
