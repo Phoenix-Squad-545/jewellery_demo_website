@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Eye, X } from "lucide-react";
 import { getThumbUrl } from "../../utils/imageUrl";
 import ZoomableImageViewer from "../common/ZoomableImageViewer";
@@ -11,6 +12,25 @@ interface BrowseItemProps {
 export default function BrowseItem({ image, index = 0 }: BrowseItemProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const thumbSrc = getThumbUrl(image);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [modalOpen]);
 
   return (
     <>
@@ -37,33 +57,36 @@ export default function BrowseItem({ image, index = 0 }: BrowseItemProps) {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/30 backdrop-blur-xs p-4"
-          onClick={() => setModalOpen(false)}
-        >
+      {/* Lightbox Modal portaled to document.body so it never overlaps with header/footer */}
+      {modalOpen &&
+        createPortal(
           <div
-            className="relative w-full max-w-4xl bg-white border border-[#C5A059]/60 p-3 sm:p-4 rounded-sm shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/45 backdrop-blur-xs p-4 sm:p-6"
+            onClick={() => setModalOpen(false)}
           >
-            <button
-              onClick={() => setModalOpen(false)}
-              className="absolute -top-4 -right-4 z-10 w-9 h-9 rounded-full bg-white text-[#35040D] border border-[#C5A059] flex items-center justify-center hover:bg-[#FAF7F2] shadow-md transition cursor-pointer"
-              aria-label="Close modal"
+            <div
+              className="relative w-full max-w-4xl max-h-[90vh] bg-white border border-[#C5A059]/60 p-3 sm:p-5 rounded-sm shadow-2xl flex flex-col"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="h-[65vh] sm:h-[74vh] w-full bg-white flex items-center justify-center overflow-hidden rounded-xs">
-              <ZoomableImageViewer
-                src={image}
-                alt="Radha Gold Jewellers Royal Creation"
-                className="w-full h-full object-contain"
-              />
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="absolute top-3 right-3 z-40 w-9 h-9 rounded-full bg-white text-[#35040D] border border-[#C5A059] flex items-center justify-center hover:bg-[#FAF7F2] shadow-md transition cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="h-[68vh] sm:h-[76vh] w-full bg-white flex items-center justify-center overflow-hidden rounded-xs">
+                <ZoomableImageViewer
+                  src={image}
+                  alt="Radha Gold Jewellers Royal Creation"
+                  className="w-full h-full object-contain"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
