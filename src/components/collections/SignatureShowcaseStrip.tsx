@@ -24,9 +24,9 @@ const showcaseItems: ShowcaseItem[] = [
     targetPath: "/gallery",
   },
   {
-    title: "Necklace Jewellery",
-    image: "/images/necklace/RJ_3.webp",
-    targetPath: "/gallery/necklace",
+    title: "Jadau kundan jewellery",
+    image: "/assets/aistudio/Jadau_kundan_jewellery_0d04272c.webp",
+    targetPath: "/gallery",
   },
   {
     title: "Panchalogam Jewellery",

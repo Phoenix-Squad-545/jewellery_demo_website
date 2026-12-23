@@ -149,11 +149,11 @@ export default function BrandSection({ showFullContent = false }: BrandSectionPr
             </div>
 
             <p className="text-sm text-[#3D3330] leading-relaxed font-sans">
-              For over five decades, <strong>Radha Gold Jewellers</strong> has remained the revered sanctuary of authentic South Indian temple adornments. Established in the spiritual heart of <strong>Mylapore, Chennai</strong>, our founder <strong>Mr. B. S. Balavenkataraman</strong> spearheaded the revival of classical Chola and Vijayanagara temple jewellery traditions.
+              For over five decades, <strong>Radha Gold Jewellers</strong> has remained the revered sanctuary of authentic South Indian temple adornments. Established in the spiritual heart of <strong>Mylapore, Chennai</strong>, our founder <strong>Mr. B. S. Balavenkataraman</strong> spearheaded the revival of Classic original temple jewellery.
             </p>
 
             <p className="text-sm text-[#3D3330] leading-relaxed font-sans">
-              Unlike cast or mass-machined ornaments, every creation in our showroom is hand-crafted by master temple artisans, chased with traditional thattal chisels, and inset with vibrant kemp stones and natural seed pearls for weddings and classical Bharatanatyam performances.
+              Unlike cast or mass-machined ornaments, every creation in our showroom is hand-crafted by master temple artisans, chased with traditional thattal chisels, and inset with vibrant kemp stones for weddings and classical Bharatanatyam performances.
             </p>
 
             {showFullContent && (

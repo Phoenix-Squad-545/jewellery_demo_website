@@ -6,7 +6,7 @@ export const galleryImages = [
   "/images/longharam/RJ_001.webp",
   "/images/bangals/GKV03675.webp",
   "/images/jimmiki/GKV03731.webp",
-  "/images/mattal/GKV03698.webp",
+  "/images/mattal/GKV03712.webp",
   "/images/rakodi/temple-jewellery-1.webp",
   "/images/earrings/GKV03693.webp",
   "/images/longharam/RJ_003.webp",
